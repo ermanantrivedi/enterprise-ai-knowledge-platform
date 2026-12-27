@@ -1,0 +1,9 @@
+{
+  "departments": ["Human Resources", "IT Security", "Procurement", "Customer Support", "Operations", "Compliance"],
+  "access_levels": ["public", "internal", "restricted"],
+  "roles": {
+    "guest": ["public"],
+    "employee": ["public", "internal"],
+    "admin": ["public", "internal", "restricted"]
+  }
+}
