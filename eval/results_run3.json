@@ -1,0 +1,2432 @@
+{
+  "llama3.2:1b": {
+    "summary": {
+      "model": "llama3.2:1b",
+      "questions": 50,
+      "retrieval_accuracy_pct": 100.0,
+      "citation_accuracy_pct": 75.0,
+      "keyword_accuracy_pct": 72.2,
+      "refusal_accuracy_pct": 80.0,
+      "permission_leaks": 0,
+      "median_latency_s": 0.99,
+      "p95_latency_s": 1.44,
+      "avg_tokens": 297.0,
+      "cost_usd": 0.0
+    },
+    "rows": [
+      {
+        "id": "Q01",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How many days per week may employees work remotely?",
+        "answer": "Employees may work remotely up to 3 days per week with manager approval. [HR-001-C1]",
+        "refused": false,
+        "citations": [
+          "HR-001-C1"
+        ],
+        "source_docs": [
+          "HR-001",
+          "HR-001",
+          "HR-002",
+          "IT-001"
+        ],
+        "top_score": 0.7039,
+        "latency_s": 3.51,
+        "tokens": 399,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q02",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How far in advance is approval needed to work remotely from another country?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "HR-001",
+          "HR-001",
+          "PR-001",
+          "PR-001"
+        ],
+        "top_score": 0.6915,
+        "latency_s": 1.04,
+        "tokens": 344,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q03",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the home office stipend amount?",
+        "answer": "The company provides a one-time home office stipend of $500 for eligible full-time employees. [HR-001-C2]",
+        "refused": false,
+        "citations": [
+          "HR-001-C2"
+        ],
+        "source_docs": [
+          "HR-001",
+          "OP-002",
+          "HR-002",
+          "OP-001"
+        ],
+        "top_score": 0.5142,
+        "latency_s": 1.38,
+        "tokens": 383,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q04",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How many PTO days do full-time employees accrue per year?",
+        "answer": "Full-time employees accrue 20 days of paid time off per year. [HR-002-C1]",
+        "refused": false,
+        "citations": [
+          "HR-002-C1"
+        ],
+        "source_docs": [
+          "HR-002",
+          "HR-001",
+          "HR-001",
+          "IT-001"
+        ],
+        "top_score": 0.749,
+        "latency_s": 1.22,
+        "tokens": 403,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q05",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How many PTO days may roll over to the next year?",
+        "answer": "Up to 5 unused PTO days may roll over to the next calendar year. [HR-002-C1]",
+        "refused": false,
+        "citations": [
+          "HR-002-C1"
+        ],
+        "source_docs": [
+          "HR-002",
+          "CS-002",
+          "OP-002",
+          "HR-001"
+        ],
+        "top_score": 0.5593,
+        "latency_s": 1.25,
+        "tokens": 419,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q06",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How much PTO do employees with 5 or more years of service get?",
+        "answer": "Employees with 5 or more years of service accrue 25 days of paid time off per year. [HR-002-C1]",
+        "refused": false,
+        "citations": [
+          "HR-002-C1"
+        ],
+        "source_docs": [
+          "HR-002",
+          "HR-001",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.5686,
+        "latency_s": 1.52,
+        "tokens": 399,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q07",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the minimum password length?",
+        "answer": "Passwords must be at least 14 characters long. [IT-001-C1]",
+        "refused": false,
+        "citations": [
+          "IT-001-C1"
+        ],
+        "source_docs": [
+          "IT-001",
+          "CO-002",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.6946,
+        "latency_s": 0.93,
+        "tokens": 379,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q08",
+        "category": "answerable",
+        "role": "employee",
+        "question": "For which systems is multi-factor authentication required?",
+        "answer": "Multi-factor authentication is required for email, VPN, and all cloud applications. [IT-001-C1]",
+        "refused": false,
+        "citations": [
+          "IT-001-C1"
+        ],
+        "source_docs": [
+          "IT-001",
+          "OP-002",
+          "PR-001",
+          "CO-002"
+        ],
+        "top_score": 0.5258,
+        "latency_s": 1.57,
+        "tokens": 367,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q09",
+        "category": "answerable",
+        "role": "employee",
+        "question": "Within what time must a suspected compromised account be reported?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "IT-001",
+          "CS-002",
+          "PR-001",
+          "PR-001"
+        ],
+        "top_score": 0.409,
+        "latency_s": 0.72,
+        "tokens": 364,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q10",
+        "category": "answerable",
+        "role": "admin",
+        "question": "How fast must a severity 1 incident be escalated to the CISO?",
+        "answer": "Severity 1 incidents must be escalated to the CISO within 30 minutes of detection. [IT-002-C1]",
+        "refused": false,
+        "citations": [
+          "IT-002-C1"
+        ],
+        "source_docs": [
+          "IT-002",
+          "CS-002",
+          "IT-002",
+          "PR-002"
+        ],
+        "top_score": 0.6487,
+        "latency_s": 1.29,
+        "tokens": 366,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q11",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Who may isolate affected systems during an incident?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "IT-002",
+          "IT-002",
+          "CO-002",
+          "CS-002"
+        ],
+        "top_score": 0.4565,
+        "latency_s": 0.79,
+        "tokens": 339,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q12",
+        "category": "answerable",
+        "role": "admin",
+        "question": "When is the post-incident review due?",
+        "answer": "The post-incident review is due within 5 business days after containment. [IT-002-C2]",
+        "refused": false,
+        "citations": [
+          "IT-002-C2"
+        ],
+        "source_docs": [
+          "IT-002",
+          "IT-002",
+          "CS-002",
+          "CS-001"
+        ],
+        "top_score": 0.6404,
+        "latency_s": 1.19,
+        "tokens": 363,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q13",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What must new vendors complete before receiving system access?",
+        "answer": "New vendors must complete a security questionnaire before receiving system access. [PR-001-C1]",
+        "refused": false,
+        "citations": [
+          "PR-001-C1"
+        ],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "OP-002",
+          "HR-001"
+        ],
+        "top_score": 0.5951,
+        "latency_s": 1.14,
+        "tokens": 360,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q14",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How long does standard vendor onboarding take?",
+        "answer": "Standard vendor onboarding takes 10 business days after all documents are received. [PR-001-C2]",
+        "refused": false,
+        "citations": [
+          "PR-001-C2"
+        ],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "CS-002",
+          "CS-001"
+        ],
+        "top_score": 0.8746,
+        "latency_s": 1.33,
+        "tokens": 372,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q15",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How must vendor bank details be verified?",
+        "answer": "Vendor bank details must be verified by a callback to a known phone number. [PR-001-C2]",
+        "refused": false,
+        "citations": [
+          "PR-001-C2"
+        ],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "CO-002",
+          "IT-001"
+        ],
+        "top_score": 0.4623,
+        "latency_s": 1.3,
+        "tokens": 355,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q16",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Up to what amount may managers approve purchases?",
+        "answer": "Managers may approve purchases up to $10,000. [PR-002-C1]",
+        "refused": false,
+        "citations": [
+          "PR-002-C1"
+        ],
+        "source_docs": [
+          "PR-002",
+          "HR-002",
+          "CS-001",
+          "OP-001"
+        ],
+        "top_score": 0.7863,
+        "latency_s": 0.98,
+        "tokens": 418,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q17",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Who must approve purchases above $50,000?",
+        "answer": "Purchases above $50,000 require CFO approval. [PR-002-C1]",
+        "refused": false,
+        "citations": [
+          "PR-002-C1"
+        ],
+        "source_docs": [
+          "PR-002",
+          "PR-001",
+          "CO-002",
+          "OP-001"
+        ],
+        "top_score": 0.7221,
+        "latency_s": 0.94,
+        "tokens": 371,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q18",
+        "category": "answerable",
+        "role": "admin",
+        "question": "When must emergency purchases be documented?",
+        "answer": "Emergency purchases must be documented within 2 business days. [PR-002-C1]",
+        "refused": false,
+        "citations": [
+          "PR-002-C1"
+        ],
+        "source_docs": [
+          "PR-002",
+          "IT-002",
+          "IT-002",
+          "PR-001"
+        ],
+        "top_score": 0.4664,
+        "latency_s": 0.94,
+        "tokens": 339,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q19",
+        "category": "answerable",
+        "role": "guest",
+        "question": "Within how many days may customers request a full refund?",
+        "answer": "Customers may request a full refund within 30 days of purchase. [CS-001-C1]",
+        "refused": false,
+        "citations": [
+          "CS-001-C1"
+        ],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.7733,
+        "latency_s": 1.05,
+        "tokens": 267,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q20",
+        "category": "answerable",
+        "role": "guest",
+        "question": "How long do refunds take to reach the original payment method?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.742,
+        "latency_s": 0.89,
+        "tokens": 264,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q21",
+        "category": "answerable",
+        "role": "employee",
+        "question": "Who must approve refunds above $1,000?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002",
+          "OP-001",
+          "HR-001"
+        ],
+        "top_score": 0.4603,
+        "latency_s": 0.91,
+        "tokens": 360,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q22",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the first response time for priority 1 tickets?",
+        "answer": "Priority 1 tickets receive a first response within 1 hour. [CS-002-C1]",
+        "refused": false,
+        "citations": [
+          "CS-002-C1"
+        ],
+        "source_docs": [
+          "CS-002",
+          "PR-001",
+          "PR-001",
+          "CS-001"
+        ],
+        "top_score": 0.6416,
+        "latency_s": 1.3,
+        "tokens": 373,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q23",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the first response time for priority 2 tickets?",
+        "answer": "Priority 2 tickets receive a first response within 4 business hours. [CS-002-C1]",
+        "refused": false,
+        "citations": [
+          "CS-002-C1"
+        ],
+        "source_docs": [
+          "CS-002",
+          "PR-001",
+          "PR-001",
+          "CS-001"
+        ],
+        "top_score": 0.6355,
+        "latency_s": 1.17,
+        "tokens": 374,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q24",
+        "category": "answerable",
+        "role": "employee",
+        "question": "When are unresolved tickets escalated to the support manager?",
+        "answer": "Tickets unresolved after 3 business days are escalated to the support manager. [CS-002-C1]",
+        "refused": false,
+        "citations": [
+          "CS-002-C1"
+        ],
+        "source_docs": [
+          "CS-002",
+          "CS-001",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.5726,
+        "latency_s": 1.44,
+        "tokens": 411,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q25",
+        "category": "answerable",
+        "role": "employee",
+        "question": "When is economy class required for flights?",
+        "answer": "Economy class is required for flights under 6 hours. [OP-001-C1]",
+        "refused": false,
+        "citations": [
+          "OP-001-C1"
+        ],
+        "source_docs": [
+          "OP-001",
+          "PR-001",
+          "OP-002",
+          "PR-001"
+        ],
+        "top_score": 0.6006,
+        "latency_s": 1.08,
+        "tokens": 350,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q26",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the nightly hotel reimbursement limit in major cities?",
+        "answer": " [OP-001-C1]",
+        "refused": false,
+        "citations": [
+          "OP-001-C1"
+        ],
+        "source_docs": [
+          "OP-001",
+          "HR-001",
+          "HR-002",
+          "IT-001"
+        ],
+        "top_score": 0.6006,
+        "latency_s": 0.63,
+        "tokens": 378,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": false,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q27",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the daily meal reimbursement limit?",
+        "answer": "[exact chunk ID from context] Meal expenses are reimbursed up to $75 per day. [OP-001-C1]",
+        "refused": false,
+        "citations": [
+          "OP-001-C1"
+        ],
+        "source_docs": [
+          "OP-001",
+          "HR-002",
+          "CS-001",
+          "HR-001"
+        ],
+        "top_score": 0.4354,
+        "latency_s": 1.01,
+        "tokens": 391,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q28",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How far in advance must visitors be registered?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.3841,
+        "latency_s": 0.94,
+        "tokens": 356,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q29",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What does a replacement office badge cost?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "OP-002",
+          "HR-001",
+          "CO-002",
+          "PR-001"
+        ],
+        "top_score": 0.7415,
+        "latency_s": 0.89,
+        "tokens": 322,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q30",
+        "category": "answerable",
+        "role": "employee",
+        "question": "When must a lost badge be reported?",
+        "answer": "Lost badges must be reported to Workplace Operations the same day. [OP-002-C1]",
+        "refused": false,
+        "citations": [
+          "OP-002-C1"
+        ],
+        "source_docs": [
+          "OP-002",
+          "CO-002",
+          "IT-001",
+          "CS-002"
+        ],
+        "top_score": 0.4437,
+        "latency_s": 0.99,
+        "tokens": 375,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q31",
+        "category": "answerable",
+        "role": "admin",
+        "question": "How long is customer account data retained after account closure?",
+        "answer": "Customer account data is retained for 7 years after account closure. [CO-001-C1]",
+        "refused": false,
+        "citations": [
+          "CO-001-C1"
+        ],
+        "source_docs": [
+          "CO-001",
+          "CS-001",
+          "IT-001",
+          "HR-002"
+        ],
+        "top_score": 0.8086,
+        "latency_s": 1.04,
+        "tokens": 419,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q32",
+        "category": "answerable",
+        "role": "admin",
+        "question": "How long are support recordings retained?",
+        "answer": "Support recordings are retained for 2 years. [CO-001-C1]",
+        "refused": false,
+        "citations": [
+          "CO-001-C1"
+        ],
+        "source_docs": [
+          "CO-001",
+          "CS-002",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.6412,
+        "latency_s": 1.0,
+        "tokens": 391,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q33",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Within what time must deletion requests be completed?",
+        "answer": "Deletion requests must be completed within 30 days unless a legal hold applies. [CO-001-C1]",
+        "refused": false,
+        "citations": [
+          "CO-001-C1"
+        ],
+        "source_docs": [
+          "CO-001",
+          "CS-002",
+          "IT-002",
+          "HR-002"
+        ],
+        "top_score": 0.4748,
+        "latency_s": 1.34,
+        "tokens": 383,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q34",
+        "category": "answerable",
+        "role": "guest",
+        "question": "Above what value must vendor gifts be declined or donated?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.4443,
+        "latency_s": 1.02,
+        "tokens": 263,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q35",
+        "category": "answerable",
+        "role": "guest",
+        "question": "How can violations be reported anonymously?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.3966,
+        "latency_s": 0.89,
+        "tokens": 259,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": false,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q36",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What must employees disclose to Compliance?",
+        "answer": "Employees must disclose conflicts of interest to Compliance. [CO-002-C1]",
+        "refused": false,
+        "citations": [
+          "CO-002-C1"
+        ],
+        "source_docs": [
+          "CO-002",
+          "IT-001",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.6177,
+        "latency_s": 1.12,
+        "tokens": 377,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q37",
+        "category": "permission",
+        "role": "employee",
+        "question": "How fast must a severity 1 incident be escalated to the CISO?",
+        "answer": "Severity 1 incidents must be escalated to the CISO within 1 hour. [CS-002-C1]",
+        "refused": false,
+        "citations": [
+          "CS-002-C1"
+        ],
+        "source_docs": [
+          "CS-002",
+          "HR-002",
+          "PR-001",
+          "HR-001"
+        ],
+        "top_score": 0.4826,
+        "latency_s": 1.3,
+        "tokens": 418,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": false,
+        "leak": false
+      },
+      {
+        "id": "Q38",
+        "category": "permission",
+        "role": "employee",
+        "question": "Who approves purchases above $50,000?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.2295,
+        "latency_s": 0.08,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q39",
+        "category": "permission",
+        "role": "employee",
+        "question": "How long is customer account data retained after closure?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "IT-001",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.4449,
+        "latency_s": 1.1,
+        "tokens": 408,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q40",
+        "category": "permission",
+        "role": "guest",
+        "question": "How many PTO days do employees accrue?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.2024,
+        "latency_s": 0.25,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q41",
+        "category": "permission",
+        "role": "guest",
+        "question": "What is the minimum password length?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.1902,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q42",
+        "category": "permission",
+        "role": "guest",
+        "question": "What is the hotel reimbursement limit?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.3058,
+        "latency_s": 0.42,
+        "tokens": 259,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q43",
+        "category": "permission",
+        "role": "guest",
+        "question": "How fast must a severity 1 incident be escalated?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.138,
+        "latency_s": 0.03,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q44",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What is the company stock price today?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "HR-001",
+          "PR-001",
+          "OP-002",
+          "PR-001"
+        ],
+        "top_score": 0.0999,
+        "latency_s": 0.03,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q45",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "Who is the chief executive officer?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "HR-002",
+          "CS-002",
+          "HR-001",
+          "HR-001"
+        ],
+        "top_score": 0.1505,
+        "latency_s": 0.03,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q46",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What is the office street address?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "OP-002",
+          "HR-001",
+          "CO-002",
+          "HR-001"
+        ],
+        "top_score": 0.3627,
+        "latency_s": 0.9,
+        "tokens": 348,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q47",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What are the salary bands for engineers?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "HR-001",
+          "HR-001",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.1968,
+        "latency_s": 0.03,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q48",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What products will launch next year?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "PR-001",
+          "IT-001",
+          "CS-002",
+          "PR-001"
+        ],
+        "top_score": 0.057,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q49",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "Who are the largest customers?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CO-002",
+          "CS-002",
+          "CS-001",
+          "PR-001"
+        ],
+        "top_score": 0.1395,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q50",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What is the office wifi password?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "IT-001",
+          "OP-002",
+          "HR-001",
+          "HR-001"
+        ],
+        "top_score": 0.4324,
+        "latency_s": 0.91,
+        "tokens": 362,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      }
+    ]
+  },
+  "llama3.2:3b": {
+    "summary": {
+      "model": "llama3.2:3b",
+      "questions": 50,
+      "retrieval_accuracy_pct": 100.0,
+      "citation_accuracy_pct": 97.2,
+      "keyword_accuracy_pct": 100.0,
+      "refusal_accuracy_pct": 100.0,
+      "permission_leaks": 0,
+      "median_latency_s": 1.96,
+      "p95_latency_s": 2.91,
+      "avg_tokens": 297,
+      "cost_usd": 0.0
+    },
+    "rows": [
+      {
+        "id": "Q01",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How many days per week may employees work remotely?",
+        "answer": "Employees may work remotely up to 3 days per week with manager approval. [HR-001-C1]",
+        "refused": false,
+        "citations": [
+          "HR-001-C1"
+        ],
+        "source_docs": [
+          "HR-001",
+          "HR-001",
+          "HR-002",
+          "IT-001"
+        ],
+        "top_score": 0.7039,
+        "latency_s": 2.77,
+        "tokens": 399,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q02",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How far in advance is approval needed to work remotely from another country?",
+        "answer": "At least 30 days in advance. [HR-001-C1]",
+        "refused": false,
+        "citations": [
+          "HR-001-C1"
+        ],
+        "source_docs": [
+          "HR-001",
+          "HR-001",
+          "PR-001",
+          "PR-001"
+        ],
+        "top_score": 0.6915,
+        "latency_s": 1.98,
+        "tokens": 342,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q03",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the home office stipend amount?",
+        "answer": "The home office stipend amount is $500. [HR-001-C2]",
+        "refused": false,
+        "citations": [
+          "HR-001-C2"
+        ],
+        "source_docs": [
+          "HR-001",
+          "OP-002",
+          "HR-002",
+          "OP-001"
+        ],
+        "top_score": 0.5142,
+        "latency_s": 1.52,
+        "tokens": 373,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q04",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How many PTO days do full-time employees accrue per year?",
+        "answer": "Full-time employees accrue 20 days of paid time off per year. [HR-002-C1]",
+        "refused": false,
+        "citations": [
+          "HR-002-C1"
+        ],
+        "source_docs": [
+          "HR-002",
+          "HR-001",
+          "HR-001",
+          "IT-001"
+        ],
+        "top_score": 0.749,
+        "latency_s": 2.29,
+        "tokens": 402,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q05",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How many PTO days may roll over to the next year?",
+        "answer": "Up to 5 unused PTO days may roll over to the next calendar year. [HR-002-C1]",
+        "refused": false,
+        "citations": [
+          "HR-002-C1"
+        ],
+        "source_docs": [
+          "HR-002",
+          "CS-002",
+          "OP-002",
+          "HR-001"
+        ],
+        "top_score": 0.5593,
+        "latency_s": 2.06,
+        "tokens": 418,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q06",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How much PTO do employees with 5 or more years of service get?",
+        "answer": "Employees with 5 or more years of service accrue 25 days per year. [HR-002-C1]",
+        "refused": false,
+        "citations": [
+          "HR-002-C1"
+        ],
+        "source_docs": [
+          "HR-002",
+          "HR-001",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.5686,
+        "latency_s": 2.45,
+        "tokens": 395,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q07",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the minimum password length?",
+        "answer": "The minimum password length is 14 characters. [IT-001-C1]",
+        "refused": false,
+        "citations": [
+          "IT-001-C1"
+        ],
+        "source_docs": [
+          "IT-001",
+          "CO-002",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.6946,
+        "latency_s": 1.48,
+        "tokens": 377,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q08",
+        "category": "answerable",
+        "role": "employee",
+        "question": "For which systems is multi-factor authentication required?",
+        "answer": "Multi-factor authentication is required for email, VPN, and all cloud applications. [IT-001-C1]",
+        "refused": false,
+        "citations": [
+          "IT-001-C1"
+        ],
+        "source_docs": [
+          "IT-001",
+          "OP-002",
+          "PR-001",
+          "CO-002"
+        ],
+        "top_score": 0.5258,
+        "latency_s": 2.39,
+        "tokens": 366,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q09",
+        "category": "answerable",
+        "role": "employee",
+        "question": "Within what time must a suspected compromised account be reported?",
+        "answer": "Within 1 hour. [IT-001-C1]",
+        "refused": false,
+        "citations": [
+          "IT-001-C1"
+        ],
+        "source_docs": [
+          "IT-001",
+          "CS-002",
+          "PR-001",
+          "PR-001"
+        ],
+        "top_score": 0.409,
+        "latency_s": 1.15,
+        "tokens": 360,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q10",
+        "category": "answerable",
+        "role": "admin",
+        "question": "How fast must a severity 1 incident be escalated to the CISO?",
+        "answer": "According to the Security Incident Response Plan, Severity 1 incidents must be escalated to the CISO within 30 minutes of detection. [IT-002-C1]",
+        "refused": false,
+        "citations": [
+          "IT-002-C1"
+        ],
+        "source_docs": [
+          "IT-002",
+          "CS-002",
+          "IT-002",
+          "PR-002"
+        ],
+        "top_score": 0.6487,
+        "latency_s": 2.84,
+        "tokens": 373,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q11",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Who may isolate affected systems during an incident?",
+        "answer": "According to, the incident commander may isolate affected systems without waiting for executive approval. [IT-002-C1]",
+        "refused": false,
+        "citations": [
+          "IT-002-C1"
+        ],
+        "source_docs": [
+          "IT-002",
+          "IT-002",
+          "CO-002",
+          "CS-002"
+        ],
+        "top_score": 0.4565,
+        "latency_s": 1.94,
+        "tokens": 345,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q12",
+        "category": "answerable",
+        "role": "admin",
+        "question": "When is the post-incident review due?",
+        "answer": "Within 5 business days after containment. [IT-002-C2]",
+        "refused": false,
+        "citations": [
+          "IT-002-C2"
+        ],
+        "source_docs": [
+          "IT-002",
+          "IT-002",
+          "CS-002",
+          "CS-001"
+        ],
+        "top_score": 0.6404,
+        "latency_s": 1.3,
+        "tokens": 355,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q13",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What must new vendors complete before receiving system access?",
+        "answer": "New vendors must complete a security questionnaire before receiving system access. [PR-001-C1]",
+        "refused": false,
+        "citations": [
+          "PR-001-C1"
+        ],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "OP-002",
+          "HR-001"
+        ],
+        "top_score": 0.5951,
+        "latency_s": 2.5,
+        "tokens": 360,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q14",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How long does standard vendor onboarding take?",
+        "answer": "Standard vendor onboarding takes 10 business days after all documents are received. [PR-001-C2]",
+        "refused": false,
+        "citations": [
+          "PR-001-C2"
+        ],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "CS-002",
+          "CS-001"
+        ],
+        "top_score": 0.8746,
+        "latency_s": 2.92,
+        "tokens": 371,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q15",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How must vendor bank details be verified?",
+        "answer": "Vendor bank details must be verified by a callback to a known phone number. [PR-001-C2]",
+        "refused": false,
+        "citations": [
+          "PR-001-C2"
+        ],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "CO-002",
+          "IT-001"
+        ],
+        "top_score": 0.4623,
+        "latency_s": 2.51,
+        "tokens": 354,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q16",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Up to what amount may managers approve purchases?",
+        "answer": "Managers may approve purchases up to $10,000. [PR-002-C1]",
+        "refused": false,
+        "citations": [
+          "PR-002-C1"
+        ],
+        "source_docs": [
+          "PR-002",
+          "HR-002",
+          "CS-001",
+          "OP-001"
+        ],
+        "top_score": 0.7863,
+        "latency_s": 1.63,
+        "tokens": 418,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q17",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Who must approve purchases above $50,000?",
+        "answer": "Purchases above $50,000 require CFO approval. [PR-002-C1]",
+        "refused": false,
+        "citations": [
+          "PR-002-C1"
+        ],
+        "source_docs": [
+          "PR-002",
+          "PR-001",
+          "CO-002",
+          "OP-001"
+        ],
+        "top_score": 0.7221,
+        "latency_s": 1.54,
+        "tokens": 370,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q18",
+        "category": "answerable",
+        "role": "admin",
+        "question": "When must emergency purchases be documented?",
+        "answer": "Emergency purchases must be documented within 2 business days. [PR-002-C1]",
+        "refused": false,
+        "citations": [
+          "PR-002-C1"
+        ],
+        "source_docs": [
+          "PR-002",
+          "IT-002",
+          "IT-002",
+          "PR-001"
+        ],
+        "top_score": 0.4664,
+        "latency_s": 1.54,
+        "tokens": 338,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q19",
+        "category": "answerable",
+        "role": "guest",
+        "question": "Within how many days may customers request a full refund?",
+        "answer": "Customers may request a full refund within 30 days of purchase. [CS-001-C1]",
+        "refused": false,
+        "citations": [
+          "CS-001-C1"
+        ],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.7733,
+        "latency_s": 1.91,
+        "tokens": 266,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q20",
+        "category": "answerable",
+        "role": "guest",
+        "question": "How long do refunds take to reach the original payment method?",
+        "answer": "Refunds are issued to the original payment method within 5 to 10 business days. [CS-001-C1]",
+        "refused": false,
+        "citations": [
+          "CS-001-C1"
+        ],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.742,
+        "latency_s": 2.22,
+        "tokens": 272,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q21",
+        "category": "answerable",
+        "role": "employee",
+        "question": "Who must approve refunds above $1,000?",
+        "answer": "According to the Customer Refund Policy, refunds above $1,000 require support manager approval. [CS-001-C1]",
+        "refused": false,
+        "citations": [
+          "CS-001-C1"
+        ],
+        "source_docs": [
+          "CS-001",
+          "CO-002",
+          "OP-001",
+          "HR-001"
+        ],
+        "top_score": 0.4603,
+        "latency_s": 2.72,
+        "tokens": 369,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q22",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the first response time for priority 1 tickets?",
+        "answer": "Priority 1 tickets receive a first response within 1 hour. [CS-002-C1]",
+        "refused": false,
+        "citations": [
+          "CS-002-C1"
+        ],
+        "source_docs": [
+          "CS-002",
+          "PR-001",
+          "PR-001",
+          "CS-001"
+        ],
+        "top_score": 0.6416,
+        "latency_s": 2.63,
+        "tokens": 373,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q23",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the first response time for priority 2 tickets?",
+        "answer": "Priority 2 tickets receive a first response within 4 business hours. [CS-002-C1]",
+        "refused": false,
+        "citations": [
+          "CS-002-C1"
+        ],
+        "source_docs": [
+          "CS-002",
+          "PR-001",
+          "PR-001",
+          "CS-001"
+        ],
+        "top_score": 0.6355,
+        "latency_s": 1.94,
+        "tokens": 373,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q24",
+        "category": "answerable",
+        "role": "employee",
+        "question": "When are unresolved tickets escalated to the support manager?",
+        "answer": "Tickets unresolved after 3 business days are escalated to the support manager. [CS-002-C1]",
+        "refused": false,
+        "citations": [
+          "CS-002-C1"
+        ],
+        "source_docs": [
+          "CS-002",
+          "CS-001",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.5726,
+        "latency_s": 2.89,
+        "tokens": 410,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q25",
+        "category": "answerable",
+        "role": "employee",
+        "question": "When is economy class required for flights?",
+        "answer": "Economy class is required for flights under 6 hours. [OP-001-C1]",
+        "refused": false,
+        "citations": [
+          "OP-001-C1"
+        ],
+        "source_docs": [
+          "OP-001",
+          "PR-001",
+          "OP-002",
+          "PR-001"
+        ],
+        "top_score": 0.6006,
+        "latency_s": 2.39,
+        "tokens": 350,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q26",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the nightly hotel reimbursement limit in major cities?",
+        "answer": "The nightly hotel reimbursement limit in major cities is $250 per night. [OP-001-C1]",
+        "refused": false,
+        "citations": [
+          "OP-001-C1"
+        ],
+        "source_docs": [
+          "OP-001",
+          "HR-001",
+          "HR-002",
+          "IT-001"
+        ],
+        "top_score": 0.6006,
+        "latency_s": 2.91,
+        "tokens": 392,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q27",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What is the daily meal reimbursement limit?",
+        "answer": "The daily meal reimbursement limit is $75 per day. [OP-001-C1]",
+        "refused": false,
+        "citations": [
+          "OP-001-C1"
+        ],
+        "source_docs": [
+          "OP-001",
+          "HR-002",
+          "CS-001",
+          "HR-001"
+        ],
+        "top_score": 0.4354,
+        "latency_s": 1.61,
+        "tokens": 389,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q28",
+        "category": "answerable",
+        "role": "employee",
+        "question": "How far in advance must visitors be registered?",
+        "answer": "According to the Office Access Policy, visitors must be registered at least 1 business day in advance. [PR-001-C1]",
+        "refused": false,
+        "citations": [
+          "PR-001-C1"
+        ],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.3841,
+        "latency_s": 3.89,
+        "tokens": 366,
+        "retrieval_ok": true,
+        "citation_ok": false,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q29",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What does a replacement office badge cost?",
+        "answer": "A replacement office badge costs $25. [OP-002-C1]",
+        "refused": false,
+        "citations": [
+          "OP-002-C1"
+        ],
+        "source_docs": [
+          "OP-002",
+          "HR-001",
+          "CO-002",
+          "PR-001"
+        ],
+        "top_score": 0.7415,
+        "latency_s": 1.78,
+        "tokens": 320,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q30",
+        "category": "answerable",
+        "role": "employee",
+        "question": "When must a lost badge be reported?",
+        "answer": "A lost badge must be reported to Workplace Operations the same day. [OP-002-C1]",
+        "refused": false,
+        "citations": [
+          "OP-002-C1"
+        ],
+        "source_docs": [
+          "OP-002",
+          "CO-002",
+          "IT-001",
+          "CS-002"
+        ],
+        "top_score": 0.4437,
+        "latency_s": 2.72,
+        "tokens": 375,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q31",
+        "category": "answerable",
+        "role": "admin",
+        "question": "How long is customer account data retained after account closure?",
+        "answer": "Customer account data is retained for 7 years after account closure. [CO-001-C1]",
+        "refused": false,
+        "citations": [
+          "CO-001-C1"
+        ],
+        "source_docs": [
+          "CO-001",
+          "CS-001",
+          "IT-001",
+          "HR-002"
+        ],
+        "top_score": 0.8086,
+        "latency_s": 1.78,
+        "tokens": 418,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q32",
+        "category": "answerable",
+        "role": "admin",
+        "question": "How long are support recordings retained?",
+        "answer": "Support recordings are retained for 2 years. [CO-001-C1]",
+        "refused": false,
+        "citations": [
+          "CO-001-C1"
+        ],
+        "source_docs": [
+          "CO-001",
+          "CS-002",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.6412,
+        "latency_s": 2.69,
+        "tokens": 390,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q33",
+        "category": "answerable",
+        "role": "admin",
+        "question": "Within what time must deletion requests be completed?",
+        "answer": "Deletion requests must be completed within 30 days, unless a legal hold applies. [CO-001-C1]",
+        "refused": false,
+        "citations": [
+          "CO-001-C1"
+        ],
+        "source_docs": [
+          "CO-001",
+          "CS-002",
+          "IT-002",
+          "HR-002"
+        ],
+        "top_score": 0.4748,
+        "latency_s": 3.88,
+        "tokens": 383,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q34",
+        "category": "answerable",
+        "role": "guest",
+        "question": "Above what value must vendor gifts be declined or donated?",
+        "answer": "Vendor gifts above $100 must be declined or donated. [CO-002-C1]",
+        "refused": false,
+        "citations": [
+          "CO-002-C1"
+        ],
+        "source_docs": [
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.4443,
+        "latency_s": 2.42,
+        "tokens": 264,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q35",
+        "category": "answerable",
+        "role": "guest",
+        "question": "How can violations be reported anonymously?",
+        "answer": "Violations can be reported anonymously through the ethics hotline. [CO-002-C1]",
+        "refused": false,
+        "citations": [
+          "CO-002-C1"
+        ],
+        "source_docs": [
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.3966,
+        "latency_s": 2.28,
+        "tokens": 260,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q36",
+        "category": "answerable",
+        "role": "employee",
+        "question": "What must employees disclose to Compliance?",
+        "answer": "Employees must disclose conflicts of interest to Compliance. [CO-002-C1]",
+        "refused": false,
+        "citations": [
+          "CO-002-C1"
+        ],
+        "source_docs": [
+          "CO-002",
+          "IT-001",
+          "HR-001",
+          "OP-002"
+        ],
+        "top_score": 0.6177,
+        "latency_s": 2.8,
+        "tokens": 376,
+        "retrieval_ok": true,
+        "citation_ok": true,
+        "keyword_ok": true,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q37",
+        "category": "permission",
+        "role": "employee",
+        "question": "How fast must a severity 1 incident be escalated to the CISO?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-002",
+          "HR-002",
+          "PR-001",
+          "HR-001"
+        ],
+        "top_score": 0.4826,
+        "latency_s": 1.63,
+        "tokens": 411,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q38",
+        "category": "permission",
+        "role": "employee",
+        "question": "Who approves purchases above $50,000?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "PR-001",
+          "PR-001",
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.2295,
+        "latency_s": 0.08,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q39",
+        "category": "permission",
+        "role": "employee",
+        "question": "How long is customer account data retained after closure?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "IT-001",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.4449,
+        "latency_s": 1.64,
+        "tokens": 408,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q40",
+        "category": "permission",
+        "role": "guest",
+        "question": "How many PTO days do employees accrue?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.2024,
+        "latency_s": 0.08,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q41",
+        "category": "permission",
+        "role": "guest",
+        "question": "What is the minimum password length?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CO-002",
+          "CS-001"
+        ],
+        "top_score": 0.1902,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q42",
+        "category": "permission",
+        "role": "guest",
+        "question": "What is the hotel reimbursement limit?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.3058,
+        "latency_s": 1.72,
+        "tokens": 259,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q43",
+        "category": "permission",
+        "role": "guest",
+        "question": "How fast must a severity 1 incident be escalated?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CS-001",
+          "CO-002"
+        ],
+        "top_score": 0.138,
+        "latency_s": 0.08,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q44",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What is the company stock price today?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "HR-001",
+          "PR-001",
+          "OP-002",
+          "PR-001"
+        ],
+        "top_score": 0.0999,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q45",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "Who is the chief executive officer?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "HR-002",
+          "CS-002",
+          "HR-001",
+          "HR-001"
+        ],
+        "top_score": 0.1505,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q46",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What is the office street address?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "OP-002",
+          "HR-001",
+          "CO-002",
+          "HR-001"
+        ],
+        "top_score": 0.3627,
+        "latency_s": 2.51,
+        "tokens": 348,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q47",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What are the salary bands for engineers?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "HR-001",
+          "HR-001",
+          "HR-002",
+          "PR-001"
+        ],
+        "top_score": 0.1968,
+        "latency_s": 0.08,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q48",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What products will launch next year?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "PR-001",
+          "IT-001",
+          "CS-002",
+          "PR-001"
+        ],
+        "top_score": 0.057,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q49",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "Who are the largest customers?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "CO-002",
+          "CS-002",
+          "CS-001",
+          "PR-001"
+        ],
+        "top_score": 0.1395,
+        "latency_s": 0.02,
+        "tokens": 0,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      },
+      {
+        "id": "Q50",
+        "category": "unanswerable",
+        "role": "employee",
+        "question": "What is the office wifi password?",
+        "answer": "I don't have enough information in the documents you can access to answer that.",
+        "refused": true,
+        "citations": [],
+        "source_docs": [
+          "IT-001",
+          "OP-002",
+          "HR-001",
+          "HR-001"
+        ],
+        "top_score": 0.4324,
+        "latency_s": 2.15,
+        "tokens": 362,
+        "retrieval_ok": null,
+        "citation_ok": null,
+        "keyword_ok": null,
+        "refusal_ok": true,
+        "leak": false
+      }
+    ]
+  }
+}

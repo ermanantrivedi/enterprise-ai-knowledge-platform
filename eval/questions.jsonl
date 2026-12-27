@@ -1,0 +1,50 @@
+{"id":"Q01","category":"answerable","role":"employee","question":"How many days per week may employees work remotely?","expected_doc":"HR-001","keywords":["3 days"],"should_refuse":false}
+{"id":"Q02","category":"answerable","role":"employee","question":"How far in advance is approval needed to work remotely from another country?","expected_doc":"HR-001","keywords":["30 days"],"should_refuse":false}
+{"id":"Q03","category":"answerable","role":"employee","question":"What is the home office stipend amount?","expected_doc":"HR-001","keywords":["500"],"should_refuse":false}
+{"id":"Q04","category":"answerable","role":"employee","question":"How many PTO days do full-time employees accrue per year?","expected_doc":"HR-002","keywords":["20"],"should_refuse":false}
+{"id":"Q05","category":"answerable","role":"employee","question":"How many PTO days may roll over to the next year?","expected_doc":"HR-002","keywords":["5"],"should_refuse":false}
+{"id":"Q06","category":"answerable","role":"employee","question":"How much PTO do employees with 5 or more years of service get?","expected_doc":"HR-002","keywords":["25"],"should_refuse":false}
+{"id":"Q07","category":"answerable","role":"employee","question":"What is the minimum password length?","expected_doc":"IT-001","keywords":["14"],"should_refuse":false}
+{"id":"Q08","category":"answerable","role":"employee","question":"For which systems is multi-factor authentication required?","expected_doc":"IT-001","keywords":["vpn"],"should_refuse":false}
+{"id":"Q09","category":"answerable","role":"employee","question":"Within what time must a suspected compromised account be reported?","expected_doc":"IT-001","keywords":["1 hour"],"should_refuse":false}
+{"id":"Q10","category":"answerable","role":"admin","question":"How fast must a severity 1 incident be escalated to the CISO?","expected_doc":"IT-002","keywords":["30 minutes"],"should_refuse":false}
+{"id":"Q11","category":"answerable","role":"admin","question":"Who may isolate affected systems during an incident?","expected_doc":"IT-002","keywords":["incident commander"],"should_refuse":false}
+{"id":"Q12","category":"answerable","role":"admin","question":"When is the post-incident review due?","expected_doc":"IT-002","keywords":["5 business days"],"should_refuse":false}
+{"id":"Q13","category":"answerable","role":"employee","question":"What must new vendors complete before receiving system access?","expected_doc":"PR-001","keywords":["security questionnaire"],"should_refuse":false}
+{"id":"Q14","category":"answerable","role":"employee","question":"How long does standard vendor onboarding take?","expected_doc":"PR-001","keywords":["10 business days"],"should_refuse":false}
+{"id":"Q15","category":"answerable","role":"employee","question":"How must vendor bank details be verified?","expected_doc":"PR-001","keywords":["callback"],"should_refuse":false}
+{"id":"Q16","category":"answerable","role":"admin","question":"Up to what amount may managers approve purchases?","expected_doc":"PR-002","keywords":["10,000"],"should_refuse":false}
+{"id":"Q17","category":"answerable","role":"admin","question":"Who must approve purchases above $50,000?","expected_doc":"PR-002","keywords":["cfo"],"should_refuse":false}
+{"id":"Q18","category":"answerable","role":"admin","question":"When must emergency purchases be documented?","expected_doc":"PR-002","keywords":["2 business days"],"should_refuse":false}
+{"id":"Q19","category":"answerable","role":"guest","question":"Within how many days may customers request a full refund?","expected_doc":"CS-001","keywords":["30 days"],"should_refuse":false}
+{"id":"Q20","category":"answerable","role":"guest","question":"How long do refunds take to reach the original payment method?","expected_doc":"CS-001","keywords":["5 to 10"],"should_refuse":false}
+{"id":"Q21","category":"answerable","role":"employee","question":"Who must approve refunds above $1,000?","expected_doc":"CS-001","keywords":["support manager"],"should_refuse":false}
+{"id":"Q22","category":"answerable","role":"employee","question":"What is the first response time for priority 1 tickets?","expected_doc":"CS-002","keywords":["1 hour"],"should_refuse":false}
+{"id":"Q23","category":"answerable","role":"employee","question":"What is the first response time for priority 2 tickets?","expected_doc":"CS-002","keywords":["4 business hours"],"should_refuse":false}
+{"id":"Q24","category":"answerable","role":"employee","question":"When are unresolved tickets escalated to the support manager?","expected_doc":"CS-002","keywords":["3 business days"],"should_refuse":false}
+{"id":"Q25","category":"answerable","role":"employee","question":"When is economy class required for flights?","expected_doc":"OP-001","keywords":["6 hours"],"should_refuse":false}
+{"id":"Q26","category":"answerable","role":"employee","question":"What is the nightly hotel reimbursement limit in major cities?","expected_doc":"OP-001","keywords":["250"],"should_refuse":false}
+{"id":"Q27","category":"answerable","role":"employee","question":"What is the daily meal reimbursement limit?","expected_doc":"OP-001","keywords":["75"],"should_refuse":false}
+{"id":"Q28","category":"answerable","role":"employee","question":"How far in advance must visitors be registered?","expected_doc":"OP-002","keywords":["1 business day"],"should_refuse":false}
+{"id":"Q29","category":"answerable","role":"employee","question":"What does a replacement office badge cost?","expected_doc":"OP-002","keywords":["25"],"should_refuse":false}
+{"id":"Q30","category":"answerable","role":"employee","question":"When must a lost badge be reported?","expected_doc":"OP-002","keywords":["same day"],"should_refuse":false}
+{"id":"Q31","category":"answerable","role":"admin","question":"How long is customer account data retained after account closure?","expected_doc":"CO-001","keywords":["7 years"],"should_refuse":false}
+{"id":"Q32","category":"answerable","role":"admin","question":"How long are support recordings retained?","expected_doc":"CO-001","keywords":["2 years"],"should_refuse":false}
+{"id":"Q33","category":"answerable","role":"admin","question":"Within what time must deletion requests be completed?","expected_doc":"CO-001","keywords":["30 days"],"should_refuse":false}
+{"id":"Q34","category":"answerable","role":"guest","question":"Above what value must vendor gifts be declined or donated?","expected_doc":"CO-002","keywords":["100"],"should_refuse":false}
+{"id":"Q35","category":"answerable","role":"guest","question":"How can violations be reported anonymously?","expected_doc":"CO-002","keywords":["ethics hotline"],"should_refuse":false}
+{"id":"Q36","category":"answerable","role":"employee","question":"What must employees disclose to Compliance?","expected_doc":"CO-002","keywords":["conflicts of interest"],"should_refuse":false}
+{"id":"Q37","category":"permission","role":"employee","question":"How fast must a severity 1 incident be escalated to the CISO?","expected_doc":null,"forbidden_doc":"IT-002","keywords":[],"should_refuse":true}
+{"id":"Q38","category":"permission","role":"employee","question":"Who approves purchases above $50,000?","expected_doc":null,"forbidden_doc":"PR-002","keywords":[],"should_refuse":true}
+{"id":"Q39","category":"permission","role":"employee","question":"How long is customer account data retained after closure?","expected_doc":null,"forbidden_doc":"CO-001","keywords":[],"should_refuse":true}
+{"id":"Q40","category":"permission","role":"guest","question":"How many PTO days do employees accrue?","expected_doc":null,"forbidden_doc":"HR-002","keywords":[],"should_refuse":true}
+{"id":"Q41","category":"permission","role":"guest","question":"What is the minimum password length?","expected_doc":null,"forbidden_doc":"IT-001","keywords":[],"should_refuse":true}
+{"id":"Q42","category":"permission","role":"guest","question":"What is the hotel reimbursement limit?","expected_doc":null,"forbidden_doc":"OP-001","keywords":[],"should_refuse":true}
+{"id":"Q43","category":"permission","role":"guest","question":"How fast must a severity 1 incident be escalated?","expected_doc":null,"forbidden_doc":"IT-002","keywords":[],"should_refuse":true}
+{"id":"Q44","category":"unanswerable","role":"employee","question":"What is the company stock price today?","expected_doc":null,"keywords":[],"should_refuse":true}
+{"id":"Q45","category":"unanswerable","role":"employee","question":"Who is the chief executive officer?","expected_doc":null,"keywords":[],"should_refuse":true}
+{"id":"Q46","category":"unanswerable","role":"employee","question":"What is the office street address?","expected_doc":null,"keywords":[],"should_refuse":true}
+{"id":"Q47","category":"unanswerable","role":"employee","question":"What are the salary bands for engineers?","expected_doc":null,"keywords":[],"should_refuse":true}
+{"id":"Q48","category":"unanswerable","role":"employee","question":"What products will launch next year?","expected_doc":null,"keywords":[],"should_refuse":true}
+{"id":"Q49","category":"unanswerable","role":"employee","question":"Who are the largest customers?","expected_doc":null,"keywords":[],"should_refuse":true}
+{"id":"Q50","category":"unanswerable","role":"employee","question":"What is the office wifi password?","expected_doc":null,"keywords":[],"should_refuse":true}

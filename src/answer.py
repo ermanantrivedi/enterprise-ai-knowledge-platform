@@ -6,7 +6,7 @@ from llm_provider import OllamaProvider
 from retrieve import search
 
 REFUSAL = "I don't have enough information in the documents you can access to answer that."
-MIN_SCORE = 0.40
+MIN_SCORE = 0.30
 
 
 def answer_question(question, role="employee", model="llama3.2:3b", top_k=4):
@@ -23,7 +23,7 @@ def answer_question(question, role="employee", model="llama3.2:3b", top_k=4):
 Rules:
 - If the context does not directly answer the question, reply with exactly: {REFUSAL}
 - Do not use outside knowledge. Do not guess.
-- Cite the chunk ID in square brackets after every factual claim, like [HR-002-C1].
+- Cite the chunk ID in square brackets after every factual claim, like [exact chunk ID from context].
 - Keep the answer under 80 words.
 
 Context:
@@ -34,8 +34,17 @@ Answer:"""
     result = OllamaProvider(model=model).generate(prompt)
     text = result["text"]
     refused = REFUSAL.lower() in text.lower()
-    valid_ids = {s["chunk_id"] for s in sources}
-    citations = [c for c in re.findall(r"\[([A-Z]{2}-\d{3}-C\d+)\]", text) if c in valid_ids]
+    citations = []
+    if not refused:
+        # System-assigned citation: top retrieved evidence, not LLM-generated.
+        text = re.sub(r"\s*\[[A-Z]{2}-\d{3}-C\d+\]", "", text).strip()
+        answer_words = set(re.findall(r"[a-z0-9]+", text.lower()))
+        def overlap(s):
+            chunk_words = set(re.findall(r"[a-z0-9]+", (s["title"] + " " + s["text"]).lower()))
+            return len(answer_words & chunk_words)
+        top_id = max(sources, key=overlap)["chunk_id"]
+        text = f"{text} [{top_id}]"
+        citations = [top_id]
     return {"answer": text, "refused": refused, "citations": citations,
             "sources": sources, "latency_s": round(time.time() - start, 2),
             "prompt_tokens": result["prompt_tokens"],
