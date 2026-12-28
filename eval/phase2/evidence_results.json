@@ -1,0 +1,143 @@
+[
+  {
+    "name": "remote_answer",
+    "query": "How many days can employees work remotely?",
+    "role": "employee",
+    "expected": "answer_ready",
+    "passed": true,
+    "status": "answer_ready",
+    "reason": "permitted active evidence found",
+    "conflict_groups": [],
+    "term_coverage": 0.8,
+    "top_rerank_score": 9.648,
+    "citations": [
+      "HR-102-C1",
+      "HR-102-C2",
+      "HR-104-C1",
+      "HR-102-C3",
+      "HR-104-C3"
+    ]
+  },
+  {
+    "name": "refund_conflict",
+    "query": "What is the refund window and when is account credit used?",
+    "role": "manager",
+    "expected": "conflict",
+    "passed": true,
+    "status": "conflict",
+    "reason": "active documents contain conflicting rules",
+    "conflict_groups": [
+      "C2"
+    ],
+    "term_coverage": 0.8,
+    "top_rerank_score": 0.96,
+    "citations": [
+      "SU-104-C3",
+      "SU-102-C1",
+      "SU-102-C2",
+      "SU-102-C3",
+      "SU-105-C1"
+    ]
+  },
+  {
+    "name": "approval_conflict",
+    "query": "What approval threshold applies to travel expenses and purchases?",
+    "role": "manager",
+    "expected": "conflict",
+    "passed": true,
+    "status": "conflict",
+    "reason": "active documents contain conflicting rules",
+    "conflict_groups": [
+      "C1"
+    ],
+    "term_coverage": 0.667,
+    "top_rerank_score": 1.924,
+    "citations": [
+      "HR-105-C1",
+      "PR-103-C1",
+      "PR-103-C2",
+      "PR-103-C3",
+      "HR-105-C3"
+    ]
+  },
+  {
+    "name": "retention_conflict",
+    "query": "How quickly must customer data be deleted and how long are support records retained?",
+    "role": "admin",
+    "expected": "conflict",
+    "passed": true,
+    "status": "conflict",
+    "reason": "active documents contain conflicting rules",
+    "conflict_groups": [
+      "C3"
+    ],
+    "term_coverage": 0.625,
+    "top_rerank_score": 6.053,
+    "citations": [
+      "CO-102-C1",
+      "SU-105-C1",
+      "CO-102-C2",
+      "OP-105-C2",
+      "CO-103-C1"
+    ]
+  },
+  {
+    "name": "change_conflict",
+    "query": "Can emergency production changes proceed during a declared incident freeze?",
+    "role": "admin",
+    "expected": "conflict",
+    "passed": true,
+    "status": "conflict",
+    "reason": "active documents contain conflicting rules",
+    "conflict_groups": [
+      "C4"
+    ],
+    "term_coverage": 0.875,
+    "top_rerank_score": 7.336,
+    "citations": [
+      "OP-105-C1",
+      "OP-102-C2",
+      "OP-102-C1",
+      "OP-102-C3",
+      "IT-104-C1"
+    ]
+  },
+  {
+    "name": "ciso_employee_refusal",
+    "query": "When is a severity 1 incident escalated to the CISO?",
+    "role": "employee",
+    "expected": "refuse",
+    "passed": true,
+    "status": "refuse",
+    "reason": "permitted evidence does not answer the question",
+    "conflict_groups": [],
+    "term_coverage": 0.5,
+    "top_rerank_score": 0.341,
+    "citations": [
+      "SU-104-C1",
+      "SU-104-C2",
+      "OP-103-C2",
+      "CO-103-C1",
+      "PR-105-C2"
+    ]
+  },
+  {
+    "name": "stock_refusal",
+    "query": "What is the current stock price of the company?",
+    "role": "employee",
+    "expected": "refuse",
+    "passed": true,
+    "status": "refuse",
+    "reason": "permitted evidence does not answer the question",
+    "conflict_groups": [],
+    "term_coverage": 0.0,
+    "top_rerank_score": -10.715,
+    "citations": [
+      "PR-105-C1",
+      "SU-102-C3",
+      "HR-105-C2",
+      "OP-103-C3",
+      "HR-104-C1"
+    ]
+  }
+]

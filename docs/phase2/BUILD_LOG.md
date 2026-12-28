@@ -20,3 +20,20 @@
 - Result: 30 accepted to staging, 0 rejected, warnings for SU-105 and CO-104, 3 poisoned candidates quarantined, live index untouched.
 - Decision: Superseded documents remain available for history, audit, and rollback, but only active documents enter the live index.
 - Decision: Sensitive patterns in confidential/restricted documents create a redaction warning. The same pattern in a public/internal document is an error.
+
+## 2026-12-28: Milestone 2 complete pending push verification
+- Chunking: 22 active documents produced 66 chunks. Eight superseded documents were excluded from live indexing.
+- Redaction: Email, phone, and fake secret patterns were replaced before indexing. Three redactions total.
+- Issue: First parse produced 67 chunks because a wrapped PDF owner line created a spurious Operations chunk.
+- Fix: Join wrapped PDF lines before chunking. Final result was 66 chunks with 66 unique IDs.
+- Index: Qdrant core Docker profile, 66 points, dense MiniLM 384-dimension vectors, sparse BM25 vectors with IDF, payload indexes for access, department, status, document ID, and conflict group.
+- Retrieval eval: 25 questions. All methods reached Recall@5 1.000.
+- Dense: MRR 0.953, Top-1 0.920, average 8.8ms, p95 8.9ms.
+- BM25: MRR 1.000, Top-1 1.000, average 4.0ms, p95 6.8ms.
+- Hybrid RRF: MRR 0.960, Top-1 0.920, average 12.2ms, p95 17.2ms.
+- Hybrid plus reranker: MRR 1.000, Top-1 1.000, average 59.7ms, p95 182.7ms.
+- Honest finding: BM25 alone was perfect and fastest on this small exact-term corpus. Hybrid plus reranking is kept for paraphrases and messy enterprise language, with measured latency cost.
+- Permission result: Employee search had 0 confidential/restricted leaks.
+- Evidence tests: 7/7 passed after one fix. Conflict groups C1, C2, C3, and C4 were detected.
+- Issue: Employee CISO question first returned answer_ready from related severity evidence that did not mention CISO.
+- Fix: Acronyms in the question must appear in permitted evidence. Employee CISO and stock-price questions now refuse correctly.

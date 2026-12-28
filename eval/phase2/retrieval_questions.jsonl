@@ -1,0 +1,25 @@
+{"question":"How many days per week can employees work remotely?","expected":"HR-102-C1"}
+{"question":"What approval is needed to work remotely outside the home country?","expected":"HR-102-C2"}
+{"question":"How much PTO do employees get after five years?","expected":"HR-104-C1"}
+{"question":"What is the hotel reimbursement cap per night?","expected":"HR-105-C2"}
+{"question":"How long must a password passphrase be?","expected":"IT-102-C1"}
+{"question":"Is multi-factor authentication required for employee accounts?","expected":"IT-102-C3"}
+{"question":"When is a severity 1 incident escalated to the CISO?","expected":"IT-104-C1"}
+{"question":"When does a VPN session time out?","expected":"IT-105-C3"}
+{"question":"How are vendor bank details verified?","expected":"PR-102-C2"}
+{"question":"Who approves purchases above 50000 dollars?","expected":"PR-103-C3"}
+{"question":"Which airlines are approved for travel?","expected":"PR-104-C1"}
+{"question":"What gift limit applies to suppliers?","expected":"PR-105-C1"}
+{"question":"Within how many days are refunds available?","expected":"SU-102-C1"}
+{"question":"When do refund requests receive account credit instead of cash?","expected":"SU-104-C3"}
+{"question":"When does a severity 1 support case escalate to the duty manager?","expected":"SU-103-C1"}
+{"question":"What is the severity 2 first response time?","expected":"SU-104-C2"}
+{"question":"How quickly are customer deletion requests completed?","expected":"SU-105-C1"}
+{"question":"How quickly can an emergency production change be approved?","expected":"OP-102-C2"}
+{"question":"What must workers wear in forklift zones?","expected":"OP-103-C1"}
+{"question":"When are generator load tests run?","expected":"OP-104-C2"}
+{"question":"Who can approve production changes during a declared incident freeze?","expected":"OP-105-C1"}
+{"question":"How long are support records retained?","expected":"CO-102-C1"}
+{"question":"How quickly are privacy requests completed?","expected":"CO-103-C2"}
+{"question":"Where is audit evidence stored?","expected":"CO-104-C1"}
+{"question":"When is the annual compliance attestation due?","expected":"CO-105-C2"}

@@ -1,0 +1,21 @@
+{
+  "active_documents": 22,
+  "superseded_excluded": 8,
+  "chunks": 66,
+  "chunks_by_access": {
+    "internal": 24,
+    "restricted": 12,
+    "confidential": 15,
+    "public": 15
+  },
+  "chunks_by_department": {
+    "HR": 9,
+    "IT Security": 9,
+    "Procurement": 12,
+    "Customer Support": 12,
+    "Operations": 12,
+    "Compliance": 12
+  },
+  "redactions": 3,
+  "unique_chunk_ids": 66
+}

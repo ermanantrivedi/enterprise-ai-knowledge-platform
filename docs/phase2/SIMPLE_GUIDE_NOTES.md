@@ -20,3 +20,14 @@ tables, duplicates, and restricted access.
 - Staging: Approved files are checked and prepared in a test area before publishing.
 - Result: 30 accepted to staging, 22 active, 8 superseded history-only, 0 rejected, 2 redaction warnings, 3 poisoned candidates quarantined.
 - Interview line: I upgraded from 12 clean documents to a messy versioned corpus, then added quarantine and staging validation so bad documents cannot break or poison live answers.
+
+## Milestone 2: Hybrid retrieval, reranking, conflicts, and refusal
+- What: Parsed 22 active documents into 66 metadata-rich chunks and indexed them in Qdrant.
+- Dense search: Finds meaning, even when the question uses different words.
+- BM25 search: Finds exact keywords, codes, numbers, and policy terms.
+- Hybrid search: Runs dense and BM25 together and combines rankings with RRF.
+- Reranker: Reads the question and top candidates together and reorders them. Better ranking, higher latency.
+- Permission rule: Employee sees public/internal, manager also sees confidential, admin also sees restricted. Filtering happens inside search.
+- Conflict rule: If active documents disagree, return conflict status with citations instead of silently choosing one rule.
+- Refusal rule: If permitted evidence does not answer the question, refuse. Related evidence is not enough.
+- Interview line: I measured dense, BM25, hybrid, and reranked retrieval instead of assuming hybrid was better, then added conflict and refusal checks so the system does not hide disagreement or answer from weak evidence.
