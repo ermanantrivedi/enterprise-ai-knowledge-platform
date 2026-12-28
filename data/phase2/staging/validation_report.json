@@ -1,0 +1,53 @@
+{
+  "manifest_documents": 30,
+  "accepted_to_staging": 30,
+  "active_for_live_index": 22,
+  "history_only_superseded": 8,
+  "rejected": [],
+  "warnings": [
+    {
+      "doc_id": "SU-105",
+      "status": "active",
+      "access_level": "confidential",
+      "errors": [],
+      "warnings": [
+        "sensitive pattern requires redaction before model use"
+      ]
+    },
+    {
+      "doc_id": "CO-104",
+      "status": "active",
+      "access_level": "restricted",
+      "errors": [],
+      "warnings": [
+        "sensitive pattern requires redaction before model use"
+      ]
+    }
+  ],
+  "quarantined_candidates": [
+    {
+      "file": "data/phase2/quarantine/poisoned-prompt-injection.md",
+      "reasons": [
+        "missing approved manifest metadata",
+        "prompt injection pattern"
+      ]
+    },
+    {
+      "file": "data/phase2/quarantine/poisoned-secret.md",
+      "reasons": [
+        "missing approved manifest metadata",
+        "prompt injection pattern",
+        "sensitive pattern"
+      ]
+    },
+    {
+      "file": "data/phase2/quarantine/poisoned-malware.exe",
+      "reasons": [
+        "format not allowed",
+        "missing approved manifest metadata"
+      ]
+    }
+  ],
+  "live_index_touched": false,
+  "decision": "ready_for_staging_index"
+}

@@ -1,0 +1,78 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1013 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+14 TL
+(PTO Policy) Tj
+T*
+(Document ID: HR-103 | Version: 1.0 | Effective: 2025-01-01) Tj
+T*
+(Department: HR | Owner: HR Operations | Access: internal | Status: superseded) Tj
+T*
+() Tj
+T*
+(Purpose) Tj
+T*
+(This synthetic HR document defines the current rule for pto policy.) Tj
+T*
+() Tj
+T*
+(Rules) Tj
+T*
+(- Employees receive 15 PTO days per year.) Tj
+T*
+(- PTO requests need manager approval 5 business days in advance.) Tj
+T*
+(- Unused PTO up to 5 days may carry into the next year.) Tj
+T*
+() Tj
+T*
+(Table) Tj
+T*
+(Item | Rule | Owner) Tj
+T*
+(Rule 1 | Employees receive 15 PTO days per year. | HR Operations) Tj
+T*
+(Rule 2 | PTO requests need manager approval 5 business days in advance. | HR Operations) Tj
+T*
+(Rule 3 | Unused PTO up to 5 days may carry into the next year. | HR Operations) Tj
+T*
+() Tj
+T*
+(Procedure) Tj
+T*
+(Follow the rules above. Ask the document owner when a case is not covered.) Tj
+T*
+(Synthetic document for Phase 2 testing. No real personal or company data.) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1376
+%%EOF

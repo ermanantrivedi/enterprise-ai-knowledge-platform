@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 779 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+14 TL
+(Incident Response Plan) Tj
+T*
+(Document ID: IT-104 | Version: 2.0 | Effective: 2026-01-01) Tj
+T*
+(Department: IT Security | Owner: Security Team | Access: restricted | Status: active) Tj
+T*
+() Tj
+T*
+(Purpose) Tj
+T*
+(This synthetic IT Security document defines the current rule for incident response plan.) Tj
+T*
+() Tj
+T*
+(Rules) Tj
+T*
+(- Severity 1 incidents are escalated to the CISO within 30 minutes.) Tj
+T*
+(- The incident commander opens a bridge within 15 minutes.) Tj
+T*
+(- Restricted incident evidence is stored in the security vault only.) Tj
+T*
+() Tj
+T*
+(Procedure) Tj
+T*
+(Follow the rules above. Ask the document owner when a case is not covered.) Tj
+T*
+(Synthetic document for Phase 2 testing. No real personal or company data.) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1141
+%%EOF
