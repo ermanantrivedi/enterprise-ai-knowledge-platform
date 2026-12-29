@@ -29,7 +29,12 @@ def build_evidence(query, role="employee", limit=10):
     top_text = " ".join(x["text"].lower() for x in results[:3])
     coverage = sum(t in top_text for t in terms) / max(len(terms), 1)
     acronyms = {x.lower() for x in re.findall(r"\b[A-Z]{3,}\b", query)}
-    missing_acronyms = sorted(a for a in acronyms if a not in top_text and ACRONYM_SYNONYMS.get(a, "") not in top_text)
+    evidence_text = " ".join(x["text"].lower() for x in results[:5])
+    missing_acronyms = sorted(
+        a for a in acronyms
+        if a not in evidence_text
+        and not (ACRONYM_SYNONYMS.get(a) and ACRONYM_SYNONYMS[a] in evidence_text)
+    )
 
     groups = defaultdict(list)
     for item in results[:5]:

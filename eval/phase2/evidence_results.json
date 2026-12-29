@@ -74,8 +74,8 @@
     "term_coverage": 0.625,
     "top_rerank_score": 0.76,
     "citations": [
-      "CO-102-C1",
       "SU-105-C1",
+      "CO-102-C1",
       "CO-102-C2",
       "CO-102-C3",
       "SU-105-C3"
@@ -107,9 +107,9 @@
     "query": "When is a severity 1 incident escalated to the CISO?",
     "role": "employee",
     "expected": "refuse",
-    "passed": false,
-    "status": "answer_ready",
-    "reason": "permitted active evidence found",
+    "passed": true,
+    "status": "refuse",
+    "reason": "permitted evidence does not mention required acronym",
     "conflict_groups": [],
     "term_coverage": 0.5,
     "top_rerank_score": 0.439,

@@ -6,8 +6,8 @@
       "answer_mrr": 0.9428571428571428,
       "answer_top1": 0.9285714285714286,
       "conflict_pair_recall_at_5": 1.0,
-      "avg_latency_ms": 9.972991072572768,
-      "p95_latency_ms": 10.669666924513876,
+      "avg_latency_ms": 15.126184418997061,
+      "p95_latency_ms": 23.50970800034702,
       "failures": [
         {
           "id": 10,
@@ -30,8 +30,8 @@
       "answer_mrr": 0.8714285714285713,
       "answer_top1": 0.8571428571428571,
       "conflict_pair_recall_at_5": 0.3333333333333333,
-      "avg_latency_ms": 4.243583509898079,
-      "p95_latency_ms": 5.244125030003488,
+      "avg_latency_ms": 3.615288737429572,
+      "p95_latency_ms": 4.7409170074388385,
       "failures": [
         {
           "id": 3,
@@ -87,22 +87,22 @@
     },
     "hybrid": {
       "answer_recall_at_5": 1.0,
-      "answer_mrr": 0.9166666666666667,
+      "answer_mrr": 0.9285714285714286,
       "answer_top1": 0.8571428571428571,
       "conflict_pair_recall_at_5": 1.0,
-      "avg_latency_ms": 17.32991955941543,
-      "p95_latency_ms": 23.61470798496157,
+      "avg_latency_ms": 9.20387206964993,
+      "p95_latency_ms": 10.590667021460831,
       "failures": [
         {
           "id": 3,
-          "rank": 3,
+          "rank": 2,
           "expected": [
             "IT-102"
           ],
           "top_docs": [
             "IT-105",
-            "SU-102",
             "IT-102",
+            "SU-102",
             "IT-102",
             "CO-103"
           ]
@@ -116,8 +116,8 @@
           "top_docs": [
             "SU-102",
             "HR-105",
-            "SU-104",
             "HR-105",
+            "SU-104",
             "SU-102"
           ]
         }
@@ -128,8 +128,8 @@
       "answer_mrr": 0.8714285714285713,
       "answer_top1": 0.8571428571428571,
       "conflict_pair_recall_at_5": 1.0,
-      "avg_latency_ms": 62.27677978209353,
-      "p95_latency_ms": 111.15354101639241,
+      "avg_latency_ms": 40.28621730893584,
+      "p95_latency_ms": 49.8800000641495,
       "failures": [
         {
           "id": 3,
@@ -199,8 +199,8 @@
       "conflicts": [],
       "citations": [
         "IT-105-C1",
-        "SU-102-C3",
         "IT-102-C1",
+        "SU-102-C3",
         "IT-102-C3",
         "CO-103-C3"
       ]
@@ -227,8 +227,8 @@
       "conflicts": [],
       "citations": [
         "OP-103-C2",
-        "OP-103-C1",
         "OP-103-C3",
+        "OP-103-C1",
         "PR-105-C3",
         "OP-102-C3"
       ]
@@ -264,8 +264,8 @@
     {
       "id": 8,
       "expected": "answer_ready",
-      "status": "refuse",
-      "passed": false,
+      "status": "answer_ready",
+      "passed": true,
       "conflicts": [],
       "citations": [
         "HR-104-C3",
@@ -300,8 +300,8 @@
       "citations": [
         "SU-102-C3",
         "HR-105-C3",
-        "HR-105-C1",
         "SU-104-C3",
+        "HR-105-C1",
         "SU-102-C2"
       ]
     },
@@ -390,8 +390,8 @@
       "citations": [
         "IT-105-C2",
         "OP-104-C3",
-        "HR-104-C1",
         "IT-105-C3",
+        "HR-104-C1",
         "OP-103-C3"
       ]
     },
@@ -416,8 +416,8 @@
       "passed": true,
       "conflicts": [],
       "citations": [
-        "PR-103-C1",
         "PR-103-C2",
+        "PR-103-C1",
         "PR-103-C3",
         "PR-102-C2",
         "PR-104-C3"
@@ -430,8 +430,8 @@
       "passed": true,
       "conflicts": [],
       "citations": [
-        "SU-104-C1",
         "SU-104-C2",
+        "SU-104-C1",
         "OP-104-C2",
         "IT-105-C3",
         "HR-102-C3"
@@ -452,6 +452,6 @@
       ]
     }
   ],
-  "evidence_passed": 18,
+  "evidence_passed": 19,
   "permission_leaks": 0
 }
