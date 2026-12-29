@@ -37,3 +37,16 @@
 - Evidence tests: 7/7 passed after one fix. Conflict groups C1, C2, C3, and C4 were detected.
 - Issue: Employee CISO question first returned answer_ready from related severity evidence that did not mention CISO.
 - Fix: Acronyms in the question must appear in permitted evidence. Employee CISO and stock-price questions now refuse correctly.
+
+## 2026-12-29: Milestone 3 complete pending push verification
+- API: GET /health, POST /search, POST /evidence with request ID and latency headers.
+- Initial API tests: 5/5 passed, 66 indexed points, employee top result HR-102-C1, manager refund conflict C2, employee CISO refusal, bad role 422.
+- Docker: API and Qdrant run in core profile. API reaches Qdrant by service name. Non-root app user and healthcheck included.
+- Issue: Compose failed with undefined model_cache volume because patch check matched the service reference and skipped the top-level volume declaration.
+- Fix: Add top-level model_cache volume and validate Compose config before startup.
+- Security issue: First API accepted role from caller, so any caller could claim admin.
+- Fix: Signed HS256 token, server-derived role, extra request fields forbidden, localhost port binding.
+- Auth tests: 7/7 passed. No token 401, forged token 401, body role attack 422, manager conflict C2, employee CISO refusal.
+- Issue: Docker curl first ran while health was starting and returned empty reply.
+- Fix: Wait for health before dependent checks.
+- Honest limit: Local demo secret and synthetic corpus. Real deployment needs SSO/OIDC, managed secrets, HTTPS, and real ACL sync.

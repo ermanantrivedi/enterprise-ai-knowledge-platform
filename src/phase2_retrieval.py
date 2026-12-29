@@ -1,3 +1,5 @@
+import os
+
 from qdrant_client import QdrantClient, models
 from sentence_transformers import CrossEncoder
 
@@ -11,7 +13,7 @@ ROLE_ACCESS = {
     "admin": ["public", "internal", "confidential", "restricted"],
 }
 
-client = QdrantClient(url="http://localhost:6333")
+client = QdrantClient(url=os.getenv("QDRANT_URL", "http://localhost:6333"))
 _reranker = None
 
 def access_filter(role):

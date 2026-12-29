@@ -1,1 +1,4 @@
 qdrant-client[fastembed]
+fastapi
+uvicorn
+sentence-transformers

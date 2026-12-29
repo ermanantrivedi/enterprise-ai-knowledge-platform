@@ -31,3 +31,13 @@ tables, duplicates, and restricted access.
 - Conflict rule: If active documents disagree, return conflict status with citations instead of silently choosing one rule.
 - Refusal rule: If permitted evidence does not answer the question, refuse. Related evidence is not enough.
 - Interview line: I measured dense, BM25, hybrid, and reranked retrieval instead of assuming hybrid was better, then added conflict and refusal checks so the system does not hide disagreement or answer from weak evidence.
+
+## Milestone 3: FastAPI, Docker, and signed-token role
+- What: FastAPI exposes health, search, and evidence endpoints. Docker Compose runs API plus Qdrant in the core profile.
+- Why FastAPI: Validates inputs and gives UI, agent, and MCP tools one clean backend contract.
+- Why Docker: Packages code and libraries so the service runs the same outside the laptop Python environment.
+- Security fix: Role no longer comes from request body. Server derives role from a signed HS256 token.
+- Attack tests: No token returns 401, forged token returns 401, employee sending role admin in body returns 422.
+- Network rule: API and Qdrant ports bind to 127.0.0.1 for local demo, not the whole network.
+- Tradeoff: Reranker pulls PyTorch through sentence-transformers, making the API image heavier. Keep it only if harder eval earns the latency and size.
+- Interview line: I containerized the API and Qdrant, then removed caller-declared roles and proved permission bypass attempts fail with signed-token tests.
