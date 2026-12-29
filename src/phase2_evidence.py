@@ -9,6 +9,7 @@ STOPWORDS = {
 }
 DENSE_REFUSAL_THRESHOLD = 0.20
 ACRONYM_SYNONYMS = {"wfh": "remote"}
+ACRONYM_SYNONYMS = {"wfh": "remote"}
 
 def important_terms(query):
     words = re.findall(r"[A-Za-z0-9]+", query.lower())

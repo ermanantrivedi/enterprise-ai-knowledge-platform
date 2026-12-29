@@ -60,3 +60,13 @@
 - Decision: Reranker failed the keep rule and was removed from API/evidence default path; sentence-transformers moved to requirements-eval.txt.
 - Evidence before fix: 8/20. After hybrid evidence, dense threshold, restricted rule, acronym synonyms: expected 19/20 with Q10 false conflict retained.
 - Permission leaks: 0. Original evidence tests 7/7. API auth tests 7/7.
+
+## 2026-12-29: Milestone 4 harder eval
+- Questions: 20 written by Manan before retrieval changes; labels checked before running.
+- Dense: Recall@5 1.000, MRR 0.943, Top1 0.929, conflict-pair 1.000, avg 8.0ms, p95 13.8ms.
+- Hybrid: Recall@5 1.000, MRR 0.929, Top1 0.857, conflict-pair 1.000, avg 8.0ms, p95 9.3ms in first run.
+- BM25: Recall@5 0.929, MRR 0.871, Top1 0.857, conflict-pair 0.333, avg 3.1ms.
+- Hybrid plus reranker: Recall@5 0.929, MRR 0.871, Top1 0.857, conflict-pair 1.000, avg 39.6ms, p95 50.1ms.
+- Decision: Reranker failed the keep rule and was removed from API/evidence default path; sentence-transformers moved to requirements-eval.txt.
+- Evidence before fix: 8/20. After hybrid evidence, dense threshold, restricted rule, acronym synonyms: expected 19/20 with Q10 false conflict retained.
+- Permission leaks: 0. Original evidence tests 7/7. API auth tests 7/7.
