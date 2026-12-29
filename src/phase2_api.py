@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from phase2_auth import verify_token
 from phase2_evidence import build_evidence
-from phase2_retrieval import COLLECTION, client, reranked_search
+from phase2_retrieval import COLLECTION, client, hybrid_search
 
 app = FastAPI(title="Enterprise AI Knowledge Platform Phase 2", version="0.2.0")
 
@@ -38,7 +38,7 @@ def health():
 
 @app.post("/search")
 def search(payload: SearchRequest, user: dict = Depends(current_user)):
-    results = reranked_search(payload.query, role=user["role"], limit=payload.limit)
+    results = hybrid_search(payload.query, role=user["role"], limit=payload.limit)
     return {
         "query": payload.query,
         "role": user["role"],

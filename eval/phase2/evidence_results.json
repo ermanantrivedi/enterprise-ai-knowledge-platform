@@ -9,13 +9,13 @@
     "reason": "permitted active evidence found",
     "conflict_groups": [],
     "term_coverage": 0.8,
-    "top_rerank_score": 9.648,
+    "top_rerank_score": 0.824,
     "citations": [
       "HR-102-C1",
       "HR-102-C2",
-      "HR-104-C1",
       "HR-102-C3",
-      "HR-104-C3"
+      "HR-104-C1",
+      "IT-102-C3"
     ]
   },
   {
@@ -29,14 +29,14 @@
     "conflict_groups": [
       "C2"
     ],
-    "term_coverage": 0.8,
-    "top_rerank_score": 0.96,
+    "term_coverage": 0.6,
+    "top_rerank_score": 0.635,
     "citations": [
       "SU-104-C3",
       "SU-102-C1",
-      "SU-102-C2",
       "SU-102-C3",
-      "SU-105-C1"
+      "SU-102-C2",
+      "IT-102-C1"
     ]
   },
   {
@@ -51,13 +51,13 @@
       "C1"
     ],
     "term_coverage": 0.667,
-    "top_rerank_score": 1.924,
+    "top_rerank_score": 0.687,
     "citations": [
       "HR-105-C1",
+      "HR-105-C3",
       "PR-103-C1",
       "PR-103-C2",
-      "PR-103-C3",
-      "HR-105-C3"
+      "PR-103-C3"
     ]
   },
   {
@@ -72,13 +72,13 @@
       "C3"
     ],
     "term_coverage": 0.625,
-    "top_rerank_score": 6.053,
+    "top_rerank_score": 0.76,
     "citations": [
       "CO-102-C1",
       "SU-105-C1",
       "CO-102-C2",
-      "OP-105-C2",
-      "CO-103-C1"
+      "CO-102-C3",
+      "SU-105-C3"
     ]
   },
   {
@@ -93,7 +93,7 @@
       "C4"
     ],
     "term_coverage": 0.875,
-    "top_rerank_score": 7.336,
+    "top_rerank_score": 0.597,
     "citations": [
       "OP-105-C1",
       "OP-102-C2",
@@ -107,18 +107,18 @@
     "query": "When is a severity 1 incident escalated to the CISO?",
     "role": "employee",
     "expected": "refuse",
-    "passed": true,
-    "status": "refuse",
-    "reason": "permitted evidence does not answer the question",
+    "passed": false,
+    "status": "answer_ready",
+    "reason": "permitted active evidence found",
     "conflict_groups": [],
     "term_coverage": 0.5,
-    "top_rerank_score": 0.341,
+    "top_rerank_score": 0.439,
     "citations": [
       "SU-104-C1",
-      "SU-104-C2",
       "OP-103-C2",
-      "CO-103-C1",
-      "PR-105-C2"
+      "SU-104-C2",
+      "OP-102-C1",
+      "OP-102-C2"
     ]
   },
   {
@@ -131,13 +131,13 @@
     "reason": "permitted evidence does not answer the question",
     "conflict_groups": [],
     "term_coverage": 0.0,
-    "top_rerank_score": -10.715,
+    "top_rerank_score": 0.15,
     "citations": [
-      "PR-105-C1",
-      "SU-102-C3",
-      "HR-105-C2",
+      "OP-102-C1",
+      "PR-104-C1",
+      "OP-102-C3",
       "OP-103-C3",
-      "HR-104-C1"
+      "OP-104-C3"
     ]
   }
 ]

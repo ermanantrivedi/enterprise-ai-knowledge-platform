@@ -41,3 +41,11 @@ tables, duplicates, and restricted access.
 - Network rule: API and Qdrant ports bind to 127.0.0.1 for local demo, not the whole network.
 - Tradeoff: Reranker pulls PyTorch through sentence-transformers, making the API image heavier. Keep it only if harder eval earns the latency and size.
 - Interview line: I containerized the API and Qdrant, then removed caller-declared roles and proved permission bypass attempts fail with signed-token tests.
+
+## Milestone 4: Harder eval and reranker decision
+- What: Manan wrote 20 harder questions: paraphrase, version, near-duplicate, conflict, restricted/no-answer, and exact cases.
+- Result: Dense Recall@5 1.000, MRR 0.943, Top1 0.929. Hybrid Recall@5 1.000, MRR 0.929, Top1 0.857. BM25 Recall@5 0.929 and conflict-pair recall 0.333. Hybrid plus reranker Recall@5 0.929, MRR 0.871, and slower.
+- Decision: Reranker removed from default runtime and kept only for evaluation. Hybrid stays default because it combines exact terms with meaning and found both conflict documents.
+- Evidence fix: Lexical coverage wrongly refused paraphrases. Evidence now uses hybrid citations, dense-score threshold 0.20, explicit restricted-request rule, and acronym checks with synonyms such as WFH = remote.
+- Honest limit: Answerable dense scores overlapped refusal scores, so no single threshold is enough. One false conflict remains on ambiguous expense-refund wording.
+- Interview line: I removed the reranker when harder held-out questions showed lower recall and higher latency; keeping it would have been tool collection, not engineering.

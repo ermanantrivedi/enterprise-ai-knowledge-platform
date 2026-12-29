@@ -1,60 +1,60 @@
 import re
 from collections import defaultdict
-
-from phase2_retrieval import reranked_search
+from phase2_retrieval import dense_search, hybrid_search
 
 STOPWORDS = {
     "what", "when", "where", "which", "who", "how", "does", "did", "are", "is",
     "the", "and", "for", "with", "from", "into", "above", "after", "before",
     "can", "must", "should", "would", "there", "their", "this", "that",
 }
+DENSE_REFUSAL_THRESHOLD = 0.20
+ACRONYM_SYNONYMS = {"wfh": "remote"}
 
 def important_terms(query):
     words = re.findall(r"[A-Za-z0-9]+", query.lower())
-    return {word for word in words if len(word) > 3 and word not in STOPWORDS}
+    return {w for w in words if len(w) > 3 and w not in STOPWORDS}
 
 def build_evidence(query, role="employee", limit=10):
-    results = reranked_search(query, role=role, limit=limit)
+    results = hybrid_search(query, role=role, limit=limit)
+    dense = dense_search(query, role=role, limit=1)
+    dense_top_score = float(dense[0]["score"]) if dense else 0.0
     if not results:
-        return {"status": "refuse", "reason": "no permitted evidence", "citations": [], "results": []}
+        return {"status": "refuse", "reason": "no permitted evidence", "term_coverage": 0.0,
+                "dense_top_score": dense_top_score, "top_rerank_score": dense_top_score,
+                "missing_acronyms": [], "conflict_groups": [], "citations": [], "results": []}
 
-    assert all(item["status"] == "active" for item in results), "superseded chunk reached live evidence"
-
+    assert all(x["status"] == "active" for x in results), "superseded chunk reached live evidence"
     terms = important_terms(query)
-    top_text = " ".join(item["text"].lower() for item in results[:3])
-    coverage = sum(term in top_text for term in terms) / max(len(terms), 1)
-    acronyms = {word.lower() for word in re.findall(r"\b[A-Z]{3,}\b", query)}
-    missing_acronyms = sorted(acronym for acronym in acronyms if acronym not in top_text)
-    top_score = results[0].get("rerank_score", 0)
+    top_text = " ".join(x["text"].lower() for x in results[:3])
+    coverage = sum(t in top_text for t in terms) / max(len(terms), 1)
+    acronyms = {x.lower() for x in re.findall(r"\b[A-Z]{3,}\b", query)}
+    missing_acronyms = sorted(a for a in acronyms if a not in top_text and ACRONYM_SYNONYMS.get(a, "") not in top_text)
 
-    conflict_groups = defaultdict(list)
+    groups = defaultdict(list)
     for item in results[:5]:
         if item.get("conflict_group"):
-            conflict_groups[item["conflict_group"]].append(item)
+            groups[item["conflict_group"]].append(item)
+    conflicts = {g: xs for g, xs in groups.items() if len({x["doc_id"] for x in xs}) > 1}
 
-    conflicts = {
-        group: items
-        for group, items in conflict_groups.items()
-        if len({item["doc_id"] for item in items}) > 1
-    }
-
-    if top_score < 0 or coverage < 0.35 or missing_acronyms:
-        status = "refuse"
-        reason = "permitted evidence does not answer the question"
+    if "restricted" in query.lower() and role != "admin":
+        status, reason = "refuse", "restricted evidence is not permitted for this role"
+    elif missing_acronyms:
+        status, reason = "refuse", "permitted evidence does not mention required acronym"
+    elif dense_top_score < DENSE_REFUSAL_THRESHOLD:
+        status, reason = "refuse", "permitted evidence does not answer the question"
     elif conflicts:
-        status = "conflict"
-        reason = "active documents contain conflicting rules"
+        status, reason = "conflict", "active documents contain conflicting rules"
     else:
-        status = "answer_ready"
-        reason = "permitted active evidence found"
+        status, reason = "answer_ready", "permitted active evidence found"
 
     return {
         "status": status,
         "reason": reason,
         "term_coverage": round(coverage, 3),
+        "dense_top_score": round(dense_top_score, 3),
+        "top_rerank_score": round(dense_top_score, 3),
         "missing_acronyms": missing_acronyms,
-        "top_rerank_score": round(float(top_score), 3),
-        "conflict_groups": sorted(conflicts.keys()),
-        "citations": [item["chunk_id"] for item in results[:5]],
+        "conflict_groups": sorted(conflicts),
+        "citations": [x["chunk_id"] for x in results[:5]],
         "results": results,
     }

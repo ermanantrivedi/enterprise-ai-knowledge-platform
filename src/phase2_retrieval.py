@@ -1,7 +1,6 @@
 import os
 
 from qdrant_client import QdrantClient, models
-from sentence_transformers import CrossEncoder
 
 COLLECTION = "phase2_knowledge"
 DENSE_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
@@ -76,6 +75,7 @@ def reranked_search(query, role="admin", limit=5):
     global _reranker
     candidates = hybrid_search(query, role=role, limit=20)
     if _reranker is None:
+        from sentence_transformers import CrossEncoder
         _reranker = CrossEncoder(RERANK_MODEL)
     scores = _reranker.predict([(query, item["text"]) for item in candidates])
     ranked = sorted(zip(candidates, scores), key=lambda pair: pair[1], reverse=True)
