@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 models/
 data/phase2/quarantine/*.exe
+data/phase2/audit/
+data/phase2/state/

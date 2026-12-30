@@ -70,3 +70,14 @@
 - Decision: Reranker failed the keep rule and was removed from API/evidence default path; sentence-transformers moved to requirements-eval.txt.
 - Evidence before fix: 8/20. After hybrid evidence, dense threshold, restricted rule, acronym synonyms: expected 19/20 with Q10 false conflict retained.
 - Permission leaks: 0. Original evidence tests 7/7. API auth tests 7/7.
+
+## Milestone 5 evidence
+- Tool tests: 7/7. Employee search cited HR-102-C1, CISO refused, restricted IT-104 version forbidden for employee and visible to admin, restricted citation draft forbidden, forged token unauthorized.
+- Audit log stores subject, role, tool, outcome, and detail hash; raw query text is not stored.
+- MCP SDK pinned mcp>=2,<3; installed 2.4.1. Generic dict outputs produced structured_content=None, fixed with typed Pydantic output models. MCP tests: 4/4.
+- LangGraph pinned >=1,<2; installed 1.3.6. SQLite checkpointer package 3.2.0.
+- Agent tests: 6/6. Approval paused before execution, employee self-approval denied, manager approval executed once, retry created no duplicate, conflict/refusal created no draft.
+- Answer router first run: both 1B and 3B failed citation format, extractive fallback after 6.48s. Fixed with Ollama structured JSON output and citation-ID enum restricted to permitted evidence.
+- Corrected answer tests: 6/6. Remote-work answer from llama3.2:1b in 2.30s, 245 prompt tokens, 53 output tokens, $0, no escalation/fallback.
+- Refund conflict showed SU-104-C3 and SU-102-C1 with no LLM call. CISO and stock refusals made no LLM call and returned no citations.
+- Honest limits: local demo secret, synthetic corpus, simulated ticket store, Ollama client/server version mismatch still present (client 0.31.1, server 0.40.26).

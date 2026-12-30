@@ -57,3 +57,15 @@ tables, duplicates, and restricted access.
 - Evidence fix: Lexical coverage wrongly refused paraphrases. Evidence now uses hybrid citations, dense-score threshold 0.20, explicit restricted-request rule, and acronym checks with synonyms such as WFH = remote.
 - Honest limit: Answerable dense scores overlapped refusal scores, so no single threshold is enough. One false conflict remains on ambiguous expense-refund wording.
 - Interview line: I removed the reranker when harder held-out questions showed lower recall and higher latency; keeping it would have been tool collection, not engineering.
+
+## Milestone 5: MCP tools, LangGraph approval, cited answer
+- MCP is a standard tool interface for agents. Three tools are exposed: search_knowledge, check_policy_version, and draft_ticket.
+- Security is inside each tool. Tools accept a signed token, never a caller-declared role. Restricted documents and restricted citations are blocked inside the tool.
+- draft_ticket creates only a pending-approval draft. It does not execute a write.
+- LangGraph controls workflow state: search, draft, pause for human approval, then execute or stop.
+- SQLite checkpointer saves the paused approval run. Approver must be manager/admin and different from requester.
+- Execution uses an idempotency key, so retrying the same approved draft does not create duplicate tickets.
+- Conflict and refusal stop before drafting. Active conflict shows both rules; refusal returns no citations.
+- Model router: simple questions use local Llama 3.2 1B, high-risk/complex questions use 3B, citation failure escalates, extractive fallback is last resort.
+- Structured JSON output restricts citation IDs to permitted evidence, then the system verifies citations again.
+- Interview line: "The agent can draft actions, but deterministic policy, tool-level permissions, human approval, idempotency, and audit control execution."
