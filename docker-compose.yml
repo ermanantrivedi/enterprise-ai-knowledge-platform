@@ -1,0 +1,27 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    profiles: ["core"]
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  api:
+    build: .
+    profiles: ["core"]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      HF_HOME: /app/.cache/huggingface
+      PHASE2_AUTH_SECRET: ${PHASE2_AUTH_SECRET:-local-dev-only-change-me}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - model_cache:/app/.cache/huggingface
+    depends_on:
+      - qdrant
+
+volumes:
+  qdrant_data:
+  model_cache:

@@ -1,0 +1,4 @@
+doc_id,title,section,item,detail,owner,access_level,version
+HR-105,Travel Reimbursement Rules,Rules,Rule 1,Manager approval is required before travel expenses above 500 dollars.,Finance Operations,internal,1.0
+HR-105,Travel Reimbursement Rules,Rules,Rule 2,Hotel reimbursement is capped at 220 dollars per night.,Finance Operations,internal,1.0
+HR-105,Travel Reimbursement Rules,Rules,Rule 3,Receipts are required for every expense above 25 dollars.,Finance Operations,internal,1.0

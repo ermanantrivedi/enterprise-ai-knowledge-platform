@@ -1,0 +1,4 @@
+doc_id,title,section,item,detail,owner,access_level,version
+PR-103,Purchase Approval Limits,Rules,Rule 1,Manager approval is required for purchases above 1000 dollars.,Finance Operations,confidential,1.0
+PR-103,Purchase Approval Limits,Rules,Rule 2,Director approval is required for purchases above 10000 dollars.,Finance Operations,confidential,1.0
+PR-103,Purchase Approval Limits,Rules,Rule 3,VP approval is required for purchases above 50000 dollars.,Finance Operations,confidential,1.0

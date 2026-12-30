@@ -1,0 +1,4 @@
+doc_id,title,section,item,detail,owner,access_level,version
+OP-104,Maintenance Schedule,Rules,Rule 1,HVAC filters are replaced every 90 days.,Operations Team,internal,1.0
+OP-104,Maintenance Schedule,Rules,Rule 2,Generator load tests run on the first Monday each month.,Operations Team,internal,1.0
+OP-104,Maintenance Schedule,Rules,Rule 3,Elevator inspection is scheduled every 6 months.,Operations Team,internal,1.0

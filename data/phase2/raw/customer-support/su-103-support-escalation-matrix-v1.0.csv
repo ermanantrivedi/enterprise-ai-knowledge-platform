@@ -1,0 +1,4 @@
+doc_id,title,section,item,detail,owner,access_level,version
+SU-103,Support Escalation Matrix,Rules,Rule 1,Severity 1 support cases escalate to the duty manager in 15 minutes.,Support Operations,confidential,1.0
+SU-103,Support Escalation Matrix,Rules,Rule 2,Severity 2 support cases escalate in 4 business hours.,Support Operations,confidential,1.0
+SU-103,Support Escalation Matrix,Rules,Rule 3,Billing disputes escalate to Finance after 2 failed resolutions.,Support Operations,confidential,1.0

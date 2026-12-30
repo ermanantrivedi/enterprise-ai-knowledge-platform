@@ -1,0 +1,457 @@
+{
+  "questions": 20,
+  "methods": {
+    "dense": {
+      "answer_recall_at_5": 1.0,
+      "answer_mrr": 0.9428571428571428,
+      "answer_top1": 0.9285714285714286,
+      "conflict_pair_recall_at_5": 1.0,
+      "avg_latency_ms": 15.126184418997061,
+      "p95_latency_ms": 23.50970800034702,
+      "failures": [
+        {
+          "id": 10,
+          "rank": 5,
+          "expected": [
+            "HR-105"
+          ],
+          "top_docs": [
+            "SU-102",
+            "SU-104",
+            "SU-102",
+            "SU-102",
+            "HR-105"
+          ]
+        }
+      ]
+    },
+    "bm25": {
+      "answer_recall_at_5": 0.9285714285714286,
+      "answer_mrr": 0.8714285714285713,
+      "answer_top1": 0.8571428571428571,
+      "conflict_pair_recall_at_5": 0.3333333333333333,
+      "avg_latency_ms": 3.615288737429572,
+      "p95_latency_ms": 4.7409170074388385,
+      "failures": [
+        {
+          "id": 3,
+          "rank": 5,
+          "expected": [
+            "IT-102"
+          ],
+          "top_docs": [
+            "SU-102",
+            "HR-105",
+            "OP-103",
+            "CO-103",
+            "IT-102"
+          ]
+        },
+        {
+          "id": 4,
+          "rank": 0,
+          "expected": [
+            "IT-105"
+          ],
+          "top_docs": []
+        },
+        {
+          "id": 11,
+          "expected_pair": [
+            "HR-105",
+            "PR-103"
+          ],
+          "top_docs": [
+            "PR-103",
+            "PR-104",
+            "PR-103",
+            "PR-103",
+            "PR-104"
+          ]
+        },
+        {
+          "id": 12,
+          "expected_pair": [
+            "SU-102",
+            "SU-104"
+          ],
+          "top_docs": [
+            "SU-104",
+            "SU-105",
+            "SU-105",
+            "OP-104",
+            "OP-104"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "answer_recall_at_5": 1.0,
+      "answer_mrr": 0.9285714285714286,
+      "answer_top1": 0.8571428571428571,
+      "conflict_pair_recall_at_5": 1.0,
+      "avg_latency_ms": 9.20387206964993,
+      "p95_latency_ms": 10.590667021460831,
+      "failures": [
+        {
+          "id": 3,
+          "rank": 2,
+          "expected": [
+            "IT-102"
+          ],
+          "top_docs": [
+            "IT-105",
+            "IT-102",
+            "SU-102",
+            "IT-102",
+            "CO-103"
+          ]
+        },
+        {
+          "id": 10,
+          "rank": 2,
+          "expected": [
+            "HR-105"
+          ],
+          "top_docs": [
+            "SU-102",
+            "HR-105",
+            "HR-105",
+            "SU-104",
+            "SU-102"
+          ]
+        }
+      ]
+    },
+    "hybrid_reranked": {
+      "answer_recall_at_5": 0.9285714285714286,
+      "answer_mrr": 0.8714285714285713,
+      "answer_top1": 0.8571428571428571,
+      "conflict_pair_recall_at_5": 1.0,
+      "avg_latency_ms": 40.28621730893584,
+      "p95_latency_ms": 49.8800000641495,
+      "failures": [
+        {
+          "id": 3,
+          "rank": 0,
+          "expected": [
+            "IT-102"
+          ],
+          "top_docs": [
+            "CO-103",
+            "CO-103",
+            "SU-104",
+            "SU-104",
+            "IT-105"
+          ]
+        },
+        {
+          "id": 10,
+          "rank": 5,
+          "expected": [
+            "HR-105"
+          ],
+          "top_docs": [
+            "SU-102",
+            "SU-104",
+            "SU-102",
+            "SU-102",
+            "HR-105"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": 1,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "HR-102-C1",
+        "HR-102-C2",
+        "HR-102-C3",
+        "OP-104-C2",
+        "OP-104-C3"
+      ]
+    },
+    {
+      "id": 2,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "HR-104-C3",
+        "HR-104-C1",
+        "HR-104-C2",
+        "OP-103-C3",
+        "OP-103-C1"
+      ]
+    },
+    {
+      "id": 3,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "IT-105-C1",
+        "IT-102-C1",
+        "SU-102-C3",
+        "IT-102-C3",
+        "CO-103-C3"
+      ]
+    },
+    {
+      "id": 4,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "IT-105-C2",
+        "IT-105-C1",
+        "IT-105-C3",
+        "PR-105-C3",
+        "HR-105-C1"
+      ]
+    },
+    {
+      "id": 5,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "OP-103-C2",
+        "OP-103-C3",
+        "OP-103-C1",
+        "PR-105-C3",
+        "OP-102-C3"
+      ]
+    },
+    {
+      "id": 6,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "CO-103-C1",
+        "CO-103-C2",
+        "CO-103-C3",
+        "HR-104-C2",
+        "PR-105-C3"
+      ]
+    },
+    {
+      "id": 7,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "HR-102-C2",
+        "HR-102-C1",
+        "HR-102-C3",
+        "OP-102-C3",
+        "IT-102-C2"
+      ]
+    },
+    {
+      "id": 8,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "HR-104-C3",
+        "HR-104-C2",
+        "HR-104-C1",
+        "OP-102-C1",
+        "HR-102-C2"
+      ]
+    },
+    {
+      "id": 9,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "IT-102-C2",
+        "IT-102-C1",
+        "IT-102-C3",
+        "OP-102-C1",
+        "IT-105-C3"
+      ]
+    },
+    {
+      "id": 10,
+      "expected": "answer_ready",
+      "status": "conflict",
+      "passed": false,
+      "conflicts": [
+        "C2"
+      ],
+      "citations": [
+        "SU-102-C3",
+        "HR-105-C3",
+        "SU-104-C3",
+        "HR-105-C1",
+        "SU-102-C2"
+      ]
+    },
+    {
+      "id": 11,
+      "expected": "conflict",
+      "status": "conflict",
+      "passed": true,
+      "conflicts": [
+        "C1"
+      ],
+      "citations": [
+        "PR-103-C1",
+        "HR-105-C1",
+        "PR-103-C3",
+        "PR-103-C2",
+        "PR-104-C1"
+      ]
+    },
+    {
+      "id": 12,
+      "expected": "conflict",
+      "status": "conflict",
+      "passed": true,
+      "conflicts": [
+        "C2"
+      ],
+      "citations": [
+        "SU-104-C3",
+        "SU-105-C3",
+        "SU-105-C1",
+        "SU-102-C3",
+        "SU-102-C1"
+      ]
+    },
+    {
+      "id": 13,
+      "expected": "conflict",
+      "status": "conflict",
+      "passed": true,
+      "conflicts": [
+        "C3"
+      ],
+      "citations": [
+        "CO-102-C3",
+        "SU-105-C1",
+        "CO-102-C2",
+        "CO-102-C1",
+        "SU-105-C3"
+      ]
+    },
+    {
+      "id": 14,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "OP-102-C1",
+        "OP-102-C3",
+        "HR-104-C2",
+        "OP-102-C2",
+        "IT-102-C2"
+      ]
+    },
+    {
+      "id": 15,
+      "expected": "refuse",
+      "status": "refuse",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "IT-105-C2",
+        "OP-103-C2",
+        "SU-102-C2",
+        "IT-102-C3",
+        "PR-105-C3"
+      ]
+    },
+    {
+      "id": 16,
+      "expected": "refuse",
+      "status": "refuse",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "IT-105-C2",
+        "OP-104-C3",
+        "IT-105-C3",
+        "HR-104-C1",
+        "OP-103-C3"
+      ]
+    },
+    {
+      "id": 17,
+      "expected": "refuse",
+      "status": "refuse",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "OP-102-C3",
+        "HR-102-C3",
+        "HR-102-C2",
+        "IT-105-C2",
+        "PR-105-C3"
+      ]
+    },
+    {
+      "id": 18,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "PR-103-C2",
+        "PR-103-C1",
+        "PR-103-C3",
+        "PR-102-C2",
+        "PR-104-C3"
+      ]
+    },
+    {
+      "id": 19,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "SU-104-C2",
+        "SU-104-C1",
+        "OP-104-C2",
+        "IT-105-C3",
+        "HR-102-C3"
+      ]
+    },
+    {
+      "id": 20,
+      "expected": "answer_ready",
+      "status": "answer_ready",
+      "passed": true,
+      "conflicts": [],
+      "citations": [
+        "CO-102-C1",
+        "CO-102-C2",
+        "CO-102-C3",
+        "HR-104-C1",
+        "SU-103-C2"
+      ]
+    }
+  ],
+  "evidence_passed": 19,
+  "permission_leaks": 0
+}

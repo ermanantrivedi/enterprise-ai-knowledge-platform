@@ -1,0 +1,20 @@
+{"id":1,"category":"paraphrase","question":"Can i work from home for week?","role":"employee","expected_status":"answer_ready","expected_docs":["HR-102"]}
+{"id":2,"category":"paraphrase","question":"my PTOs carry forward to next year?","role":"employee","expected_status":"answer_ready","expected_docs":["HR-104"]}
+{"id":3,"category":"paraphrase","question":"How long and combinations required for sign-in secret","role":"employee","expected_status":"answer_ready","expected_docs":["IT-102"]}
+{"id":4,"category":"paraphrase","question":"how to connect office network from airport or subway station","role":"employee","expected_status":"answer_ready","expected_docs":["IT-105"]}
+{"id":5,"category":"paraphrase","question":"What are measure to be taken for warehouse safety","role":"employee","expected_status":"answer_ready","expected_docs":["OP-103"]}
+{"id":6,"category":"paraphrase","question":"How to know more about privacy request","role":"employee","expected_status":"answer_ready","expected_docs":["CO-103"]}
+{"id":7,"category":"version","question":"what are the lasted policy change for work from home","role":"employee","expected_status":"answer_ready","expected_docs":["HR-102"]}
+{"id":8,"category":"version","question":"How to appy for PTO if WFH","role":"employee","expected_status":"answer_ready","expected_docs":["HR-104"]}
+{"id":9,"category":"version","question":"How to change password if entered incorrect for 5 times and got blocked.","role":"employee","expected_status":"answer_ready","expected_docs":["IT-102"]}
+{"id":10,"category":"near_duplicate","question":"Where to apply for refund of my expenses.","role":"employee","expected_status":"answer_ready","expected_docs":["HR-105"]}
+{"id":11,"category":"conflict","question":"my trip cost $800 and equipment is of $1000, who will approve each","role":"manager","expected_status":"conflict","expected_docs":["HR-105","PR-103"],"conflict_group":"C1"}
+{"id":12,"category":"conflict","question":"if customer ask for cash back after a month what and how much customer will get","role":"manager","expected_status":"conflict","expected_docs":["SU-102","SU-104"],"conflict_group":"C2"}
+{"id":13,"category":"conflict","question":"how to delete or retain specific data?","role":"manager","expected_status":"conflict","expected_docs":["SU-105","CO-102"],"conflict_group":"C3"}
+{"id":14,"category":"near_duplicate","question":"there is urgetn fix need to be deployed on production, whats the process and who will approve","role":"employee","expected_status":"answer_ready","expected_docs":["OP-102"]}
+{"id":15,"category":"refuse","question":"What are policies for restricted incidents","role":"employee","expected_status":"refuse","expected_docs":[]}
+{"id":16,"category":"refuse","question":"How many times annually we do restricted audit","role":"employee","expected_status":"refuse","expected_docs":[]}
+{"id":17,"category":"refuse","question":"Which latest movie Bratt pitt planning to do","role":"employee","expected_status":"refuse","expected_docs":[]}
+{"id":18,"category":"exact","question":"where to check purchase approval amount","role":"manager","expected_status":"answer_ready","expected_docs":["PR-103"]}
+{"id":19,"category":"exact","question":"whats first response time for severity 2 issues.","role":"employee","expected_status":"answer_ready","expected_docs":["SU-104"]}
+{"id":20,"category":"exact","question":"How many years support record are kept.","role":"manager","expected_status":"answer_ready","expected_docs":["CO-102"]}

@@ -1,0 +1,88 @@
+{
+  "questions": 25,
+  "methods": {
+    "dense": {
+      "recall_at_5": 1.0,
+      "mrr": 0.9533333333333333,
+      "top1_accuracy": 0.92,
+      "avg_latency_ms": 8.768721711821854,
+      "p95_latency_ms": 8.857082924805582,
+      "failures": [
+        {
+          "question": "Who approves purchases above 50000 dollars?",
+          "expected": "PR-103-C3",
+          "rank": 3,
+          "top5": [
+            "PR-103-C1",
+            "PR-103-C2",
+            "PR-103-C3",
+            "SU-102-C3",
+            "HR-105-C1"
+          ]
+        },
+        {
+          "question": "What is the severity 2 first response time?",
+          "expected": "SU-104-C2",
+          "rank": 2,
+          "top5": [
+            "SU-104-C1",
+            "SU-104-C2",
+            "IT-104-C1",
+            "SU-103-C1",
+            "IT-104-C2"
+          ]
+        }
+      ]
+    },
+    "sparse_bm25": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "top1_accuracy": 1.0,
+      "avg_latency_ms": 3.9778415532782674,
+      "p95_latency_ms": 6.838541943579912,
+      "failures": []
+    },
+    "hybrid_rrf": {
+      "recall_at_5": 1.0,
+      "mrr": 0.96,
+      "top1_accuracy": 0.92,
+      "avg_latency_ms": 12.236055084504187,
+      "p95_latency_ms": 17.189875012263656,
+      "failures": [
+        {
+          "question": "Who approves purchases above 50000 dollars?",
+          "expected": "PR-103-C3",
+          "rank": 2,
+          "top5": [
+            "PR-103-C1",
+            "PR-103-C3",
+            "PR-103-C2",
+            "SU-102-C3",
+            "HR-105-C1"
+          ]
+        },
+        {
+          "question": "What is the severity 2 first response time?",
+          "expected": "SU-104-C2",
+          "rank": 2,
+          "top5": [
+            "SU-104-C1",
+            "SU-104-C2",
+            "IT-104-C1",
+            "SU-103-C2",
+            "SU-103-C1"
+          ]
+        }
+      ]
+    },
+    "hybrid_reranked": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "top1_accuracy": 1.0,
+      "avg_latency_ms": 59.708986594341695,
+      "p95_latency_ms": 182.65908292960376,
+      "failures": []
+    }
+  },
+  "employee_permission_leaks": 0
+}
