@@ -10,6 +10,7 @@ WORKDIR /app
 
 COPY requirements-phase2.txt .
 RUN pip install --no-cache-dir -r requirements-phase2.txt
+RUN python -m spacy download en_core_web_sm
 
 COPY src ./src
 

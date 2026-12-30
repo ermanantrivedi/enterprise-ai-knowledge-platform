@@ -6,6 +6,7 @@ import urllib.request
 
 from phase2_auth import verify_token
 from phase2_evidence import build_evidence
+from phase2_policy import inspect_text
 from phase2_tools import _audit
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
@@ -88,6 +89,18 @@ def _valid_citations(text: str, allowed: set[str]) -> list[str]:
 
 def answer_question(token: str, query: str) -> dict:
     user = verify_token(token)
+    policy = inspect_text(query)
+    if not policy["allowed"]:
+        _audit(user["sub"], user["role"], "answer_question", "policy_blocked", policy["redacted_text"])
+        return {
+            "subject": user["sub"], "role": user["role"], "status": "refuse",
+            "reason": "policy_blocked", "citations": [], "model": None,
+            "route_reason": "policy_blocked", "prompt_tokens": 0,
+            "output_tokens": 0, "latency_ms": 0, "estimated_cost_usd": 0.0,
+            "escalated": False, "fallback": False,
+            "answer": "I do not have permitted evidence to answer that.",
+        }
+    query = policy["redacted_text"]
     evidence = build_evidence(query, role=user["role"], limit=10)
     base = {
         "subject": user["sub"],

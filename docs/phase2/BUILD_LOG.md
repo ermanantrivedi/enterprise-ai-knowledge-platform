@@ -81,3 +81,13 @@
 - Corrected answer tests: 6/6. Remote-work answer from llama3.2:1b in 2.30s, 245 prompt tokens, 53 output tokens, $0, no escalation/fallback.
 - Refund conflict showed SU-104-C3 and SU-102-C1 with no LLM call. CISO and stock refusals made no LLM call and returned no citations.
 - Honest limits: local demo secret, synthetic corpus, simulated ticket store, Ollama client/server version mismatch still present (client 0.31.1, server 0.40.26).
+
+## Milestone 6 evidence
+- Presidio analyzer/anonymizer 2.2.366 with spaCy en_core_web_sm.
+- First policy run failed: built-in recognizer missed synthetic SSN. Custom US_SSN recognizer fixed it without weakening test.
+- Policy tests 5/5: normal allowed; person/email/phone/card/SSN redacted; API secret and prompt injection blocked.
+- Attack tests 8/8: poisoned ingestion report, injection search, secret answer with no LLM, PII draft redaction, secret draft, restricted citation, forged token, restricted knowledge refusal.
+- FastAPI injection returns 403 locally and in Docker; Docker health 66 indexed points.
+- MCP tests 4/4 with 0 tracebacks after ToolError conversion.
+- Existing tools/agent/answer tests remained 7/7, 6/6, 6/6.
+- Honest limit: pattern-based injection detection is not complete; production needs layered detection, real SSO/ACL sync, and monitored false positives/negatives.

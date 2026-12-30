@@ -69,3 +69,12 @@ tables, duplicates, and restricted access.
 - Model router: simple questions use local Llama 3.2 1B, high-risk/complex questions use 3B, citation failure escalates, extractive fallback is last resort.
 - Structured JSON output restricts citation IDs to permitted evidence, then the system verifies citations again.
 - Interview line: "The agent can draft actions, but deterministic policy, tool-level permissions, human approval, idempotency, and audit control execution."
+
+## Milestone 6 — Security and policy gateway
+- Presidio finds and redacts PII before model, draft, or log use.
+- Custom recognizers catch API secrets and SSN format that built-in detection missed.
+- Prompt injection and secrets are blocked; ordinary PII is redacted and allowed.
+- Policy checks run inside MCP search/draft, answer generation, and FastAPI search/evidence.
+- Expected MCP permission failures return clean ToolError, not traceback noise.
+- Threat model maps each attack to control and test evidence.
+- Interview line: "Permissions decide what evidence can be seen; the policy gateway decides what text is safe to process."

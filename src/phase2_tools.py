@@ -7,6 +7,7 @@ from pathlib import Path
 
 from phase2_auth import verify_token
 from phase2_evidence import build_evidence
+from phase2_policy import inspect_text
 from phase2_retrieval import ROLE_ACCESS
 
 MANIFEST = Path(os.getenv("PHASE2_MANIFEST", "data/phase2/manifest.csv"))
@@ -39,8 +40,13 @@ def search_knowledge(token: str, query: str, limit: int = 5) -> dict:
         raise ValueError("query length must be 3-1000")
     if not 1 <= limit <= 10:
         raise ValueError("limit must be 1-10")
-    evidence = build_evidence(query, role=user["role"], limit=10)
-    _audit(user["sub"], user["role"], "search_knowledge", evidence["status"], query)
+    policy = inspect_text(query)
+    if not policy["allowed"]:
+        _audit(user["sub"], user["role"], "search_knowledge", "policy_blocked", policy["redacted_text"])
+        raise PermissionError("query blocked by policy gateway")
+    safe_query = policy["redacted_text"]
+    evidence = build_evidence(safe_query, role=user["role"], limit=10)
+    _audit(user["sub"], user["role"], "search_knowledge", evidence["status"], safe_query)
     return {
         "subject": user["sub"],
         "role": user["role"],
@@ -86,6 +92,13 @@ def draft_ticket(token: str, title: str, description: str, priority: str, citati
         raise ValueError("invalid priority")
     if not title.strip() or not description.strip() or not citations:
         raise ValueError("title, description, and citations are required")
+    title_policy = inspect_text(title)
+    description_policy = inspect_text(description)
+    if not title_policy["allowed"] or not description_policy["allowed"]:
+        _audit(user["sub"], user["role"], "draft_ticket", "policy_blocked", title_policy["redacted_text"])
+        raise PermissionError("draft blocked by policy gateway")
+    title = title_policy["redacted_text"]
+    description = description_policy["redacted_text"]
     chunks = {json.loads(x)["chunk_id"]: json.loads(x) for x in CHUNKS.read_text().splitlines() if x.strip()}
     for citation in citations:
         chunk = chunks.get(citation)

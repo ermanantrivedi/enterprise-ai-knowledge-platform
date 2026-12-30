@@ -1,4 +1,5 @@
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel
 
 from phase2_tools import (
@@ -8,6 +9,12 @@ from phase2_tools import (
 )
 
 mcp = MCPServer("enterprise-ai-knowledge-platform")
+
+def _call(fn, *args):
+    try:
+        return fn(*args)
+    except (PermissionError, ValueError) as exc:
+        raise ToolError(str(exc)) from exc
 
 class EvidenceChunk(BaseModel):
     chunk_id: str
@@ -56,17 +63,17 @@ class DraftTicketResult(BaseModel):
 @mcp.tool()
 def search_knowledge(token: str, query: str, limit: int = 5) -> SearchKnowledgeResult:
     """Search permitted enterprise knowledge and return evidence, conflict, or refusal."""
-    return SearchKnowledgeResult.model_validate(search_knowledge_tool(token, query, limit))
+    return SearchKnowledgeResult.model_validate(_call(search_knowledge_tool, token, query, limit))
 
 @mcp.tool()
 def check_policy_version(token: str, doc_id: str) -> CheckPolicyVersionResult:
     """Return permitted active and superseded versions for one policy document."""
-    return CheckPolicyVersionResult.model_validate(check_policy_version_tool(token, doc_id))
+    return CheckPolicyVersionResult.model_validate(_call(check_policy_version_tool, token, doc_id))
 
 @mcp.tool()
 def draft_ticket(token: str, title: str, description: str, priority: str, citations: list[str]) -> DraftTicketResult:
     """Create a ticket draft pending human approval. This never executes the ticket."""
-    return DraftTicketResult.model_validate(draft_ticket_tool(token, title, description, priority, citations))
+    return DraftTicketResult.model_validate(_call(draft_ticket_tool, token, title, description, priority, citations))
 
 if __name__ == "__main__":
     mcp.run()

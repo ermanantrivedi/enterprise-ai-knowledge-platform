@@ -4,3 +4,5 @@ uvicorn
 mcp>=2,<3
 langgraph>=1,<2
 langgraph-checkpoint-sqlite>=3,<4
+presidio-analyzer>=2,<3
+presidio-anonymizer>=2,<3
