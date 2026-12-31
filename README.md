@@ -111,3 +111,9 @@ streamlit run src/app.py
 - Local small model. Answer quality will differ with frontier models.
 - No login system. Roles demonstrate access filtering, not authentication.
 - Local demo only. No public hosting, because the model runs on the developer machine.
+
+## Phase 2: Secure Enterprise Knowledge and Safe Action
+Messy versioned corpus, Qdrant hybrid retrieval, FastAPI/Docker, signed-token roles, MCP tools, LangGraph human approval, Presidio policy gateway, DuckDB observability, GitHub Actions eval/security gate, and pinned Trivy scan.
+Evidence: hard eval 19/20, 0 permission leaks, attack tests 8/8, warm load test 50/50 with p95 470ms.
+Honest limit: synthetic corpus, local Llama models, simulated ticket store, manifest-labeled conflict groups, no real SSO/ACL sync yet.
+Docs: docs/phase2/DEMO_SCRIPT.md, SHADOW_ROLLOUT.md, THREAT_MODEL.md, OBSERVABILITY_REPORT.md.
