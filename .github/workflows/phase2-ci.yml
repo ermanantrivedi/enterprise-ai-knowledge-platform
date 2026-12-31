@@ -1,0 +1,31 @@
+name: Phase 2 CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PHASE2_AUTH_SECRET: ci-only-secret
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-phase2.txt -r requirements-eval.txt
+      - run: python -m spacy download en_core_web_sm
+      - run: docker compose --profile core up -d qdrant
+      - run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:6333/healthz && break; sleep 2; done
+          curl -fsS http://127.0.0.1:6333/healthz
+      - run: python scripts/index_phase2_qdrant.py
+      - run: python scripts/test_phase2_policy.py
+      - run: python scripts/test_phase2_attacks.py
+      - run: python scripts/test_phase2_tools.py
+      - run: python scripts/test_phase2_mcp.py
+      - run: python scripts/test_phase2_agent.py
+      - run: python scripts/test_phase2_api.py
+      - run: python scripts/test_phase2_evidence.py
+      - run: python scripts/evaluate_phase2_hard.py
+      - run: python scripts/ci_gate.py
