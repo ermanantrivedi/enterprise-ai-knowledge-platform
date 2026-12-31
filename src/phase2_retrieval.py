@@ -1,4 +1,5 @@
 import os
+import threading
 
 from qdrant_client import QdrantClient, models
 
@@ -13,6 +14,11 @@ ROLE_ACCESS = {
 }
 
 client = QdrantClient(url=os.getenv("QDRANT_URL", "http://localhost:6333"))
+_query_lock = threading.Lock()
+
+def _query(**kwargs):
+    with _query_lock:
+        return client.query_points(**kwargs)
 _reranker = None
 
 def access_filter(role):
@@ -25,7 +31,7 @@ def _payloads(points):
     return [dict(point.payload, score=point.score) for point in points]
 
 def dense_search(query, role="admin", limit=5):
-    response = client.query_points(
+    response = _query(
         collection_name=COLLECTION,
         query=models.Document(text=query, model=DENSE_MODEL),
         using="dense",
@@ -36,7 +42,7 @@ def dense_search(query, role="admin", limit=5):
     return _payloads(response.points)
 
 def sparse_search(query, role="admin", limit=5):
-    response = client.query_points(
+    response = _query(
         collection_name=COLLECTION,
         query=models.Document(text=query, model=SPARSE_MODEL),
         using="sparse",
@@ -48,7 +54,7 @@ def sparse_search(query, role="admin", limit=5):
 
 def hybrid_search(query, role="admin", limit=5):
     role_filter = access_filter(role)
-    response = client.query_points(
+    response = _query(
         collection_name=COLLECTION,
         prefetch=[
             models.Prefetch(

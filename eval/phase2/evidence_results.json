@@ -74,8 +74,8 @@
     "term_coverage": 0.625,
     "top_rerank_score": 0.76,
     "citations": [
-      "SU-105-C1",
       "CO-102-C1",
+      "SU-105-C1",
       "CO-102-C2",
       "CO-102-C3",
       "SU-105-C3"
