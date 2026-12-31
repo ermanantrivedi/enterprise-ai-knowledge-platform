@@ -3,9 +3,9 @@
   "concurrency": 5,
   "ok": 50,
   "errors": 0,
-  "seconds": 2.47,
-  "rps": 20.24,
-  "p50_ms": 225.4,
-  "p95_ms": 470.4,
-  "max_ms": 532.5
+  "seconds": 2.26,
+  "rps": 22.12,
+  "p50_ms": 211.3,
+  "p95_ms": 341.7,
+  "max_ms": 418.1
 }

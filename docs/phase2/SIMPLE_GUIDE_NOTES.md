@@ -87,3 +87,8 @@ tables, duplicates, and restricted access.
 - Langfuse is optional later because it needs about 16GiB Docker memory versus about 7.7GiB available.
 - Trivy scans the Docker image for fixable HIGH/CRITICAL findings; action and scanner version are pinned.
 - Interview line: CI proves behavior, DuckDB proves outcomes, and Trivy checks known image vulnerabilities.
+
+## Milestone 8: Load, rollout, final proof
+Load test found shared FastEmbed client was not thread-safe. Lock fixed it: 50/50, warm p95 342ms. Tradeoff: retrieval queries serialize.
+Shadow rollout starts read-only, compares against old process, stops on any permission leak.
+Interview line: I tested concurrency, found a real failure, fixed it, and measured again.
