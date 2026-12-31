@@ -78,3 +78,12 @@ tables, duplicates, and restricted access.
 - Expected MCP permission failures return clean ToolError, not traceback noise.
 - Threat model maps each attack to control and test evidence.
 - Interview line: "Permissions decide what evidence can be seen; the policy gateway decides what text is safe to process."
+
+## Milestone 7: CI, observability, Trivy
+- GitHub Actions runs policy, attack, tool, MCP, agent, API, evidence, and hard-eval tests on every push.
+- CI gate requires evidence at least 19/20 and 0 permission leaks.
+- Structured audit JSONL stores outcomes and detail hashes, not raw query text.
+- DuckDB report analyzed 120 audit events and retrieval metrics.
+- Langfuse is optional later because it needs about 16GiB Docker memory versus about 7.7GiB available.
+- Trivy scans the Docker image for fixable HIGH/CRITICAL findings; action and scanner version are pinned.
+- Interview line: CI proves behavior, DuckDB proves outcomes, and Trivy checks known image vulnerabilities.

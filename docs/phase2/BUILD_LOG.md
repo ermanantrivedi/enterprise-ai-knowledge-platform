@@ -91,3 +91,10 @@
 - MCP tests 4/4 with 0 tracebacks after ToolError conversion.
 - Existing tools/agent/answer tests remained 7/7, 6/6, 6/6.
 - Honest limit: pattern-based injection detection is not complete; production needs layered detection, real SSO/ACL sync, and monitored false positives/negatives.
+
+## Milestone 7 evidence
+- Step 30 CI gate passed in GitHub after fixing guessed JSON keys to answer_recall_at_5 and conflict_pair_recall_at_5.
+- Step 31 DuckDB report: 120 audit events, hard evidence 19/20, permission leaks 0.
+- Step 32 pinned Trivy action by SHA and scanner v0.77.0; duplicate job from rerun removed.
+- CI success on ac38d54.
+- Honest limit: answer/Ollama tests are local only because GitHub runner has no local models.
