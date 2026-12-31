@@ -57,3 +57,33 @@ tables, duplicates, and restricted access.
 - Evidence fix: Lexical coverage wrongly refused paraphrases. Evidence now uses hybrid citations, dense-score threshold 0.20, explicit restricted-request rule, and acronym checks with synonyms such as WFH = remote.
 - Honest limit: Answerable dense scores overlapped refusal scores, so no single threshold is enough. One false conflict remains on ambiguous expense-refund wording.
 - Interview line: I removed the reranker when harder held-out questions showed lower recall and higher latency; keeping it would have been tool collection, not engineering.
+
+## Milestone 5: MCP tools, LangGraph approval, cited answer
+- MCP is a standard tool interface for agents. Three tools are exposed: search_knowledge, check_policy_version, and draft_ticket.
+- Security is inside each tool. Tools accept a signed token, never a caller-declared role. Restricted documents and restricted citations are blocked inside the tool.
+- draft_ticket creates only a pending-approval draft. It does not execute a write.
+- LangGraph controls workflow state: search, draft, pause for human approval, then execute or stop.
+- SQLite checkpointer saves the paused approval run. Approver must be manager/admin and different from requester.
+- Execution uses an idempotency key, so retrying the same approved draft does not create duplicate tickets.
+- Conflict and refusal stop before drafting. Active conflict shows both rules; refusal returns no citations.
+- Model router: simple questions use local Llama 3.2 1B, high-risk/complex questions use 3B, citation failure escalates, extractive fallback is last resort.
+- Structured JSON output restricts citation IDs to permitted evidence, then the system verifies citations again.
+- Interview line: "The agent can draft actions, but deterministic policy, tool-level permissions, human approval, idempotency, and audit control execution."
+
+## Milestone 6 — Security and policy gateway
+- Presidio finds and redacts PII before model, draft, or log use.
+- Custom recognizers catch API secrets and SSN format that built-in detection missed.
+- Prompt injection and secrets are blocked; ordinary PII is redacted and allowed.
+- Policy checks run inside MCP search/draft, answer generation, and FastAPI search/evidence.
+- Expected MCP permission failures return clean ToolError, not traceback noise.
+- Threat model maps each attack to control and test evidence.
+- Interview line: "Permissions decide what evidence can be seen; the policy gateway decides what text is safe to process."
+
+## Milestone 7: CI, observability, Trivy
+- GitHub Actions runs policy, attack, tool, MCP, agent, API, evidence, and hard-eval tests on every push.
+- CI gate requires evidence at least 19/20 and 0 permission leaks.
+- Structured audit JSONL stores outcomes and detail hashes, not raw query text.
+- DuckDB report analyzed 120 audit events and retrieval metrics.
+- Langfuse is optional later because it needs about 16GiB Docker memory versus about 7.7GiB available.
+- Trivy scans the Docker image for fixable HIGH/CRITICAL findings; action and scanner version are pinned.
+- Interview line: CI proves behavior, DuckDB proves outcomes, and Trivy checks known image vulnerabilities.

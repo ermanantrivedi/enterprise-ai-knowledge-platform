@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from phase2_auth import verify_token
 from phase2_evidence import build_evidence
+from phase2_policy import inspect_text
 from phase2_retrieval import COLLECTION, client, hybrid_search
 
 app = FastAPI(title="Enterprise AI Knowledge Platform Phase 2", version="0.2.0")
@@ -22,6 +23,12 @@ def current_user(authorization: str | None = Header(default=None)) -> dict:
     except ValueError as exc:
         raise HTTPException(status_code=401, detail=str(exc)) from exc
 
+def safe_query(query: str) -> str:
+    policy = inspect_text(query)
+    if not policy["allowed"]:
+        raise HTTPException(status_code=403, detail="query blocked by policy gateway")
+    return policy["redacted_text"]
+
 @app.middleware("http")
 async def add_request_metadata(request: Request, call_next):
     request_id = request.headers.get("x-request-id", str(uuid.uuid4()))
@@ -38,7 +45,7 @@ def health():
 
 @app.post("/search")
 def search(payload: SearchRequest, user: dict = Depends(current_user)):
-    results = hybrid_search(payload.query, role=user["role"], limit=payload.limit)
+    results = hybrid_search(safe_query(payload.query), role=user["role"], limit=payload.limit)
     return {
         "query": payload.query,
         "role": user["role"],
@@ -63,7 +70,7 @@ def search(payload: SearchRequest, user: dict = Depends(current_user)):
 
 @app.post("/evidence")
 def evidence(payload: SearchRequest, user: dict = Depends(current_user)):
-    result = build_evidence(payload.query, role=user["role"], limit=10)
+    result = build_evidence(safe_query(payload.query), role=user["role"], limit=10)
     return {
         "query": payload.query,
         "role": user["role"],
