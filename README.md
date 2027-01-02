@@ -117,3 +117,8 @@ Messy versioned corpus, Qdrant hybrid retrieval, FastAPI/Docker, signed-token ro
 Evidence: hard eval 19/20, 0 permission leaks, attack tests 8/8, warm load test 50/50 with p95 470ms.
 Honest limit: synthetic corpus, local Llama models, simulated ticket store, manifest-labeled conflict groups, no real SSO/ACL sync yet.
 Docs: docs/phase2/DEMO_SCRIPT.md, SHADOW_ROLLOUT.md, THREAT_MODEL.md, OBSERVABILITY_REPORT.md.
+
+### Run the Phase 2 demo UI
+Start Qdrant and Ollama, then run:
+`PYTHONPATH=src PHASE2_AUTH_SECRET="local-dev-only-change-me" streamlit run src/phase2_app.py --server.address 127.0.0.1 --server.port 8502`
+Open `http://127.0.0.1:8502`. The UI shows cited answers, conflicts, refusals, blocked injection, and manager approval before ticket creation.
